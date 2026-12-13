@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Veja avaliações de clientes da RefriBELO e envie seu feedback sobre nossos serviços de refrigeração e climatização.">
+    <title>Feedback de Clientes | RefriBELO Climatização e Refrigeração</title>
+
+    <!-- Fonte Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS principal do site -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Estilos específicos da página de feedback -->
+    <style>
+        .page-banner {
+            background: linear-gradient(135deg, var(--cor-secundaria) 0%, #1e3a8a 100%);
+            color: var(--cor-branco);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .page-banner h1 {
+            font-size: 2.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .page-banner p {
+            max-width: 680px;
+            margin: 0 auto;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .resumo-avaliacoes {
+            background-color: var(--cor-branco);
+            border-radius: var(--raio-borda);
+            padding: 2rem;
+            box-shadow: var(--sombra-suave);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .nota-destaque {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .nota-numero {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--cor-secundaria);
+            line-height: 1;
+        }
+
+        .estrelas {
+            color: #f59e0b;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .feedback-layout {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .avaliacoes-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .avaliacao-card {
+            background-color: var(--cor-branco);
+            border-radius: var(--raio-borda);
+            padding: 1.5rem;
+            box-shadow: var(--sombra-suave);
+            border-left: 4px solid var(--cor-primaria);
+        }
+
+        .avaliacao-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .cliente-nome {
+            font-weight: 700;
+            color: var(--cor-secundaria);
+            font-size: 1.05rem;
+        }
+
+        .cliente-servico {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--cor-primaria-escura);
+            font-weight: 600;
+            margin-top: 0.2rem;
+        }
+
+        .avaliacao-comentario {
+            color: var(--cor-texto);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .avaliacao-data {
+            font-size: 0.8rem;
+            color: var(--cor-texto-suave);
+        }
+
+        .formulario-box {
+            background-color: var(--cor-branco);
+            border-radius: var(--raio-borda);
+            padding: 2rem;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .formulario-box h2 {
+            color: var(--cor-secundaria);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .formulario-box > p {
+            color: var(--cor-texto-suave);
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .campo-grupo {
+            margin-bottom: 1.15rem;
+        }
+
+        .campo-grupo label {
+            display: block;
+            font-weight: 600;
+            color: var(--cor-secundaria);
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        .campo-grupo input,
+        .campo-grupo select,
+        .campo-grupo textarea {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--cor-texto);
+            background-color: var(--cor-fundo);
+        }
+
+        .campo-grupo input:focus,
+        .campo-grupo select:focus,
+        .campo-grupo textarea:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+            background-color: var(--cor-branco);
+        }
+
+        .campo-grupo textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .mensagem-status {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .mensagem-status.sucesso {
+            display: block;
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .mensagem-status.erro {
+            display: block;
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        @media (max-width: 900px) {
+            .feedback-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. BARRA SUPERIOR -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">❄️ Refri<span>BELO</span></a>
+
+            <button class="menu-mobile-btn" id="btnMenuMobile" aria-label="Abrir menu">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="servicos.html">Serviços</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="contate-nos.html">Contate-nos</a></li>
+                <li><a href="orcamento.html" class="btn-orcamento-nav">Orçamento Rápido</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2. CABEÇALHO DA PÁGINA -->
+    <main>
+        <section class="page-banner">
+            <h1>O Que Nossos Clientes Dizem</h1>
+            <p>A confiança de quem já contratou a RefriBELO é o nosso principal indicador de qualidade. Compartilhe também a sua experiência.</p>
+        </section>
+
+        <!-- 3. RESUMO E AVALIAÇÕES -->
+        <section aria-label="Avaliações de clientes e envio de feedback">
+            <div class="resumo-avaliacoes">
+                <div class="nota-destaque">
+                    <span class="nota-numero" id="mediaNota">4.9</span>
+                    <div>
+                        <div class="estrelas" aria-label="4.9 de 5 estrelas">★★★★★</div>
+                        <p style="font-size: 0.9rem; color: var(--cor-texto-suave); margin-top: 0.25rem;">
+                            Média baseada em <strong id="totalAvaliacoes">3</strong> avaliações recentes
+                        </p>
+                    </div>
+                </div>
+                <a href="#formFeedback" class="btn-primario">Deixar Minha Avaliação</a>
+            </div>
+
+            <div class="feedback-layout">
+                <!-- Coluna esquerda: lista de depoimentos -->
+                <div class="avaliacoes-lista" id="listaAvaliacoes">
+                    <article class="avaliacao-card" data-nota="5">
+                        <div class="avaliacao-topo">
+                            <div>
+                                <span class="cliente-nome">Marcos Vinicius</span>
+                                <span class="cliente-servico">Instalação de Ar-Condicionado Split • Cohama</span>
+                            </div>
+                            <span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>
+                        </div>
+                        <p class="avaliacao-comentario">"Equipe muito pontual e cuidadosa. Fizeram o vácuo corretamente, deixaram o ambiente limpo após a instalação e explicaram como manter o aparelho em bom estado."</p>
+                        <span class="avaliacao-data">Publicado em 18/11/2026</span>
+                    </article>
+
+                    <article class="avaliacao-card" data-nota="5">
+                        <div class="avaliacao-topo">
+                            <div>
+                                <span class="cliente-nome">Camila Nogueira</span>
+                                <span class="cliente-servico">Higienização e Preventiva • Renascença</span>
+                            </div>
+                            <span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>
+                        </div>
+                        <p class="avaliacao-comentario">"O ar do quarto estava com cheiro forte e demorando a gelar. Após a higienização completa da RefriBELO, o desempenho voltou ao normal e o ambiente ficou bem mais agradável."</p>
+                        <span class="avaliacao-data">Publicado em 04/11/2026</span>
+                    </article>
+
+                    <article class="avaliacao-card" data-nota="5">
+                        <div class="avaliacao-topo">
+                            <div>
+                                <span class="cliente-nome">Rafael Tavares</span>
+                                <span class="cliente-servico">Refrigeração Comercial • São Luís - Centro</span>
+                            </div>
+                            <span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>
+                        </div>
+                        <p class="avaliacao-comentario">"Atendimento rápido para o nosso balcão refrigerado. Diagnóstico direto, preço justo e resolução no mesmo dia sem atrapalhar o movimento da loja."</p>
+                        <span class="avaliacao-data">Publicado em 22/10/2026</span>
+                    </article>
+                </div>
+
+                <!-- Coluna direita: formulário de novo feedback -->
+                <aside class="formulario-box" id="formFeedback">
+                    <h2>Enviar Novo Feedback</h2>
+                    <p>Conte como foi o atendimento da RefriBELO no seu projeto ou manutenção.</p>
+
+                    <form id="feedbackForm" novalidate>
+                        <div class="campo-grupo">
+                            <label for="nomeCliente">Seu nome</label>
+                            <input type="text" id="nomeCliente" name="nomeCliente" placeholder="Ex.: Ana Paula Costa" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="bairroCliente">Bairro ou região</label>
+                            <input type="text" id="bairroCliente" name="bairroCliente" placeholder="Ex.: Calhau" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="tipoServico">Serviço realizado</label>
+                            <select id="tipoServico" name="tipoServico" required>
+                                <option value="">Selecione uma opção</option>
+                                <option value="Instalação de Ar-Condicionado Split">Instalação de Ar-Condicionado Split</option>
+                                <option value="Higienização e Preventiva">Higienização e Preventiva</option>
+                                <option value="Manutenção Corretiva e Carga de Gás">Manutenção Corretiva e Carga de Gás</option>
+                                <option value="Refrigeração Comercial">Refrigeração Comercial</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="notaEstrelas">Sua avaliação</label>
+                            <select id="notaEstrelas" name="notaEstrelas" required>
+                                <option value="5">★★★★★ — Excelente (5/5)</option>
+                                <option value="4">★★★★☆ — Muito bom (4/5)</option>
+                                <option value="3">★★★☆☆ — Bom (3/5)</option>
+                                <option value="2">★★☆☆☆ — Regular (2/5)</option>
+                                <option value="1">★☆☆☆☆ — Insatisfeito (1/5)</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="comentarioCliente">Seu comentário</label>
+                            <textarea id="comentarioCliente" name="comentarioCliente" placeholder="Escreva sua experiência com a equipe e o serviço prestado..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primario btn-enviar">Publicar Feedback</button>
+
+                        <div id="mensagemFeedback" class="mensagem-status" role="status" aria-live="polite"></div>
+                    </form>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. RODAPÉ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>❄️ RefriBELO</h4>
+                <p>Climatização inteligente, instalação e manutenção preventiva com qualidade garantida.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="servicos.html">Serviços</a></li>
+                    <li><a href="feedback.html">Feedback de Clientes</a></li>
+                    <li><a href="orcamento.html">Orçamento Rápido</a></li>
+                    <li><a href="contate-nos.html">Contate-nos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Atendimento</h4>
+                <ul>
+                    <li>Segunda a Sexta: 08h às 18h</li>
+                    <li>Sábado: 08h às 13h</li>
+                    <li>WhatsApp: (98) 99999-9999</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 RefriBELO Refrigeração e Climatização. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script global (menu mobile, etc.) -->
+    <script src="js/script.js"></script>
+
+    <!-- Interatividade local do formulário de feedback -->
+    <script>
+        const feedbackForm = document.getElementById('feedbackForm');
+        const listaAvaliacoes = document.getElementById('listaAvaliacoes');
+        const mensagemFeedback = document.getElementById('mensagemFeedback');
+        const mediaNotaEl = document.getElementById('mediaNota');
+        const totalAvaliacoesEl = document.getElementById('totalAvaliacoes');
+
+        function formatarEstrelas(nota) {
+            const preenchidas = '★'.repeat(nota);
+            const vazias = '☆'.repeat(5 - nota);
+            return preenchidas + vazias;
+        }
+
+        function atualizarResumo() {
+            const cards = listaAvaliacoes.querySelectorAll('.avaliacao-card');
+            let soma = 0;
+
+            cards.forEach((card) => {
+                soma += Number(card.dataset.nota || 5);
+            });
+
+            const total = cards.length;
+            const media = total > 0 ? (soma / total).toFixed(1) : '0.0';
+
+            mediaNotaEl.textContent = media;
+            totalAvaliacoesEl.textContent = total;
+        }
+
+        function escaparHTML(texto) {
+            const div = document.createElement('div');
+            div.textContent = texto;
+            return div.innerHTML;
+        }
+
+        feedbackForm.addEventListener('submit', (evento) => {
+            evento.preventDefault();
+
+            const nome = document.getElementById('nomeCliente').value.trim();
+            const bairro = document.getElementById('bairroCliente').value.trim();
+            const servico = document.getElementById('tipoServico').value;
+            const nota = Number(document.getElementById('notaEstrelas').value);
+            const comentario = document.getElementById('comentarioCliente').value.trim();
+
+            if (!nome || !bairro || !servico || !comentario) {
+                mensagemFeedback.textContent = 'Preencha todos os campos antes de enviar seu feedback.';
+                mensagemFeedback.className = 'mensagem-status erro';
+                return;
+            }
+
+            const dataAtual = new Date().toLocaleDateString('pt-BR');
+            const novoCard = document.createElement('article');
+            novoCard.className = 'avaliacao-card';
+            novoCard.dataset.nota = String(nota);
+
+            novoCard.innerHTML = `
+                <div class="avaliacao-topo">
+                    <div>
+                        <span class="cliente-nome">${escaparHTML(nome)}</span>
+                        <span class="cliente-servico">${escaparHTML(servico)} • ${escaparHTML(bairro)}</span>
+                    </div>
+                    <span class="estrelas" aria-label="${nota} de 5 estrelas">${formatarEstrelas(nota)}</span>
+                </div>
+                <p class="avaliacao-comentario">"${escaparHTML(comentario)}"</p>
+                <span class="avaliacao-data">Publicado em ${dataAtual}</span>
+            `;
+
+            listaAvaliacoes.prepend(novoCard);
+            atualizarResumo();
+
+            feedbackForm.reset();
+            mensagemFeedback.textContent = 'Obrigado! Seu feedback foi adicionado à página.';
+            mensagemFeedback.className = 'mensagem-statuscesso';
+            mensagemFeedback.className = 'mensagem-status sucesso';
+        });
+    </script>
+</body>
+</html>

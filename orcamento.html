@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Monte seu orçamento rápido com a RefriBELO adicionando os serviços desejados e envie direto pelo WhatsApp.">
+    <title>Orçamento Rápido | RefriBELO Climatização e Refrigeração</title>
+
+    <!-- Fonte Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS principal do site -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Estilos específicos da página de orçamento -->
+    <style>
+        .page-banner {
+            background: linear-gradient(135deg, var(--cor-secundaria) 0%, #1e3a8a 100%);
+            color: var(--cor-branco);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .page-banner h1 {
+            font-size: 2.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .page-banner p {
+            max-width: 680px;
+            margin: 0 auto;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .orcamento-layout {
+            display: grid;
+            grid-template-columns: 1.35fr 0.95fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .catalogo-servicos {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .item-catalogo {
+            background-color: var(--cor-branco);
+            border-radius: var(--raio-borda);
+            padding: 1.5rem;
+            box-shadow: var(--sombra-suave);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.25rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .item-info h2 {
+            font-size: 1.15rem;
+            color: var(--cor-secundaria);
+            margin-bottom: 0.35rem;
+        }
+
+        .item-info p {
+            font-size: 0.9rem;
+            color: var(--cor-texto-suave);
+            line-height: 1.5;
+            margin-bottom: 0.6rem;
+        }
+
+        .preco-estimado {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--cor-primaria-escura);
+        }
+
+        .btn-adicionar {
+            background-color: var(--cor-primaria);
+            color: var(--cor-branco);
+            border: none;
+            border-radius: 8px;
+            padding: 0.7rem 1.1rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .btn-adicionar:hover {
+            background-color: var(--cor-primaria-escura);
+            transform: translateY(-1px);
+        }
+
+        .carrinho-box {
+            background-color: var(--cor-branco);
+            border-radius: var(--raio-borda);
+            padding: 1.75rem;
+            box-shadow: var(--sombra-suave);
+            position: sticky;
+            top: 5.5rem;
+            border-top: 4px solid var(--cor-primaria);
+        }
+
+        .carrinho-box h2 {
+            font-size: 1.35rem;
+            color: var(--cor-secundaria);
+            margin-bottom: 0.35rem;
+        }
+
+        .aviso-ficticio {
+            font-size: 0.8rem;
+            color: var(--cor-texto-suave);
+            margin-bottom: 1.25rem;
+            line-height: 1.4;
+        }
+
+        .carrinho-vazio {
+            text-align: center;
+            padding: 2rem 1rem;
+            background-color: var(--cor-fundo);
+            border-radius: 8px;
+            color: var(--cor-texto-suave);
+            font-size: 0.92rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .lista-carrinho {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 1.25rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .item-carrinho {
+            background-color: var(--cor-fundo);
+            border-radius: 8px;
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .item-carrinho-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .item-carrinho-nome {
+            font-weight: 600;
+            color: var(--cor-secundaria);
+            font-size: 0.92rem;
+        }
+
+        .btn-remover {
+            background: none;
+            border: none;
+            color: #dc2626;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .item-carrinho-base {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+        }
+
+        .controles-qtd {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .btn-qtd {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background-color: var(--cor-branco);
+            color: var(--cor-secundaria);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .subtotal-linha {
+            font-weight: 700;
+            color: var(--cor-secundaria);
+        }
+
+        .resumo-total {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--cor-secundaria);
+        }
+
+        .total-valor {
+            color: var(--cor-primaria-escura);
+            font-size: 1.3rem;
+        }
+
+        .dados-cliente {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .campo-simples label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--cor-secundaria);
+            margin-bottom: 0.3rem;
+        }
+
+        .campo-simples input,
+        .campo-simples textarea {
+            width: 100%;
+            padding: 0.65rem 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--cor-texto);
+            background-color: var(--cor-fundo);
+        }
+
+        .campo-simples textarea {
+            min-height: 70px;
+            resize: vertical;
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            background-color: #16a34a;
+            color: var(--cor-branco);
+            border: none;
+            border-radius: 8px;
+            padding: 0.95rem 1.2rem;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.25s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #15803d;
+        }
+
+        .alerta-orcamento {
+            margin-top: 0.85rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .alerta-orcamento.erro {
+            display: block;
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        @media (max-width: 900px) {
+            .orcamento-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .carrinho-box {
+                position: static;
+            }
+
+            .item-catalogo {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-adicionar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. BARRA SUPERIOR -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">❄️ Refri<span>BELO</span></a>
+
+            <button class="menu-mobile-btn" id="btnMenuMobile" aria-label="Abrir menu">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="servicos.html">Serviços</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="contate-nos.html">Contate-nos</a></li>
+                <li><a href="orcamento.html" class="btn-orcamento-nav">Orçamento Rápido</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2. CABEÇALHO DA PÁGINA -->
+    <main>
+        <section class="page-banner">
+            <h1>Monte Seu Orçamento Rápido</h1>
+            <p>Adicione os serviços desejados ao seu carrinho de orçamento, ajuste as quantidades e envie tudo direto para o WhatsApp da RefriBELO.</p>
+        </section>
+
+        <!-- 3. CATÁLOGO + CARRINHO -->
+        <section aria-label="Catálogo de serviços e carrinho de orçamento">
+            <div class="orcamento-layout">
+                <!-- Catálogo com valores fictícios -->
+                <div class="catalogo-servicos" id="catalogoServicos">
+                    <article class="item-catalogo">
+                        <div class="item-info">
+                            <h2>Instalação Split Hi-Wall (até 12.000 BTUs)</h2>
+                            <p>Instalação residencial padrão com teste de estanqueidade, vácuo no sistema e verificação operacional.</p>
+                            <span class="preco-estimado">R$ 380,00</span>
+                        </div>
+                        <button type="button" class="btn-adicionar" data-id="split-12k" data-nome="Instalação Split Hi-Wall (até 12.000 BTUs)" data-preco="380">
+                            + Adicionar
+                        </button>
+                    </article>
+
+                    <article class="item-catalogo">
+                        <div class="item-info">
+                            <h2>Instalação Split Hi-Wall (18.000 a 30.000 BTUs)</h2>
+                            <p>Instalação de aparelhos de maior capacidade para salas amplas ou ambientes comerciais leves.</p>
+                            <span class="preco-estimado">R$ 520,00</span>
+                        </div>
+                        <button type="button" class="btn-adicionar" data-id="split-30k" data-nome="Instalação Split Hi-Wall (18.000 a 30.000 BTUs)" data-preco="520">
+                            + Adicionar
+                        </button>
+                    </article>
+
+                    <article class="item-catalogo">
+                        <div class="item-info">
+                            <h2>Higienização e Limpeza Química Completa</h2>
+                            <p>Limpeza aprofundada de filtros, turbina, bandeja e serpentina para melhorar a qualidade do ar e o desempenho.</p>
+                            <span class="preco-estimado">R$ 190,00</span>
+                        </div>
+                        <button type="button" class="btn-adicionar" data-id="higienizacao" data-nome="Higienização e Limpeza Química Completa" data-preco="190">
+                            + Adicionar
+                        </button>
+                    </article>
+
+                    <article class="item-catalogo">
+                        <div class="item-info">
+                            <h2>Manutenção Corretiva e Diagnóstico Técnico</h2>
+                            <p>Avaliação de falhas, testes elétricos e reparos pontuais em equipamentos residenciais ou comerciais.</p>
+                            <span class="preco-estimado">R$ 150,00</span>
+                        </div>
+                        <button type="button" class="btn-adicionar" data-id="corretiva" data-nome="Manutenção Corretiva e Diagnóstico Técnico" data-preco="150">
+                            + Adicionar
+                        </button>
+                    </article>
+
+                    <article class="item-catalogo">
+                        <div class="item-info">
+                            <h2>Recarga de Fluido Refrigerante</h2>
+                            <p>Verificação de pressão, detecção de pontos críticos e reposição de fluido refrigerante compatível.</p>
+                            <span class="preco-estimado">R$ 220,00</span>
+                        </div>
+                        <button type="button" class="btn-adicionar" data-id="carga-gas" data-nome="Recarga de Fluido Refrigerante" data-preco="220">
+                            + Adicionar
+                        </button>
+                    </article>
+
+                    <article class="item-catalogo">
+                        <div class="item-info">
+                            <h2>Manutenção Preventiva — Refrigeração Comercial</h2>
+                            <p>Revisão periódica para balcões expositores, freezers, câmaras frias e sistemas de climatização empresarial.</p>
+                            <span class="preco-estimado">R$ 290,00</span>
+                        </div>
+                        <button type="button" class="btn-adicionar" data-id="comercial-prev" data-nome="Manutenção Preventiva — Refrigeração Comercial" data-preco="290">
+                            + Adicionar
+                        </button>
+                    </article>
+                </div>
+
+                <!-- Carrinho de Orçamento -->
+                <aside class="carrinho-box" aria-label="Carrinho de serviços selecionados">
+                    <h2>Seu Carrinho de Orçamento</h2>
+                    <p class="aviso-ficticio">*Valores de referência fictícios para simulação. O valor final pode variar conforme metragem de tubulação, altura e condições do local.</p>
+
+                    <div id="estadoVazio" class="carrinho-vazio">
+                        Nenhum serviço adicionado ainda. Clique em <strong>+ Adicionar</strong> nos serviços ao lado.
+                    </div>
+
+                    <ul class="lista-carrinho" id="listaCarrinho"></ul>
+
+                    <div class="resumo-total">
+                        <span>Total Estimado:</span>
+                        <span class="total-valor" id="totalOrcamento">R$ 0,00</span>
+                    </div>
+
+                    <div class="dados-cliente">
+                        <div class="campo-simples">
+                            <label for="nomeSolicitante">Seu nome</label>
+                            <input type="text" id="nomeSolicitante" placeholder="Ex.: Arthur Almeida">
+                        </div>
+
+                        <div class="campo-simples">
+                            <label for="bairroSolicitante">Bairro / Cidade</label>
+                            <input type="text" id="bairroSolicitante" placeholder="Ex.: Cohama, São Luís - MA">
+                        </div>
+
+                        <div class="campo-simples">
+                            <label for="observacoesOrcamento">Observações (opcional)</label>
+                            <textarea id="observacoesOrcamento" placeholder="Ex.: aparelho inverter, melhor horário à tarde..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-whatsapp" id="btnEnviarWhatsapp">
+                        Enviar orçamento
+                    </button>
+
+                    <div id="alertaOrcamento" class="alerta-orcamento" role="alert"></div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. RODAPÉ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>❄️ RefriBELO</h4>
+                <p>Climatização inteligente, instalação e manutenção preventiva com qualidade garantida.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="servicos.html">Serviços</a></li>
+                    <li><a href="feedback.html">Feedback de Clientes</a></li>
+                    <li><a href="orcamento.html">Orçamento Rápido</a></li>
+                    <li><a href="contate-nos.html">Contate-nos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Atendimento</h4>
+                <ul>
+                    <li>Segunda a Sexta: 08h às 18h</li>
+                    <li>Sábado: 08h às 13h</li>
+                    <li>WhatsApp: (98) 99999-9999</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 RefriBELO Refrigeração e Climatização. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script global (menu mobile, etc.) -->
+    <script src="js/script.js"></script>
+
+    <!-- Lógica do carrinho e envio para o WhatsApp -->
+    <script>
+        // Substitua pelo número real do atendente com DDI (55) + DDD + número, sem espaços ou traços
+        const WHATSAPP_ATENDENTE = '5598999999999';
+
+        const carrinho = [];
+        const botoesAdicionar = document.querySelectorAll('.btn-adicionar');
+        const listaCarrinho = document.getElementById('listaCarrinho');
+        const estadoVazio = document.getElementById('estadoVazio');
+        const totalOrcamentoEl = document.getElementById('totalOrcamento');
+        const btnEnviarWhatsapp = document.getElementById('btnEnviarWhatsapp');
+        const alertaOrcamento = document.getElementById('alertaOrcamento');
+
+        function formatarMoeda(valor) {
+            return valor.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        }
+
+        function adicionarServico(id, nome, preco) {
+            const existente = carrinho.find((item) => item.id === id);
+
+            if (existente) {
+                existente.quantidade += 1;
+            } else {
+                carrinho.push({
+                    id,
+                    nome,
+                    preco: Number(preco),
+                    quantidade: 1
+                });
+            }
+
+            alertaOrcamento.className = 'alerta-orcamento';
+            alertaOrcamento.textContent = '';
+            renderizarCarrinho();
+        }
+
+        function alterarQuantidade(id, delta) {
+            const indice = carrinho.findIndex((item) => item.id === id);
+            if (indice === -1) return;
+
+            carrinho[indice].quantidade += delta;
+
+            if (carrinho[indice].quantidade <= 0) {
+                carrinho.splice(indice, 1);
+            }
+
+            renderizarCarrinho();
+        }
+
+        function removerServico(id) {
+            const indice = carrinho.findIndex((item) => item.id === id);
+            if (indice !== -1) {
+                carrinho.splice(indice, 1);
+                renderizarCarrinho();
+            }
+        }
+
+        function calcularTotal() {
+            return carrinho.reduce((acc, item) => acc + item.preco * item.quantidade, 0);
+        }
+
+        function renderizarCarrinho() {
+            listaCarrinho.innerHTML = '';
+
+            if (carrinho.length === 0) {
+                estadoVazio.style.display = 'block';
+                totalOrcamentoEl.textContent = formatarMoeda(0);
+                return;
+            }
+
+            estadoVazio.style.display = 'none';
+
+            carrinho.forEach((item) => {
+                const li = document.createElement('li');
+                li.className = 'item-carrinho';
+
+                const subtotal = item.preco * item.quantidade;
+
+                const topo = document.createElement('div');
+                topo.className = 'item-carrinho-topo';
+
+                const titulo = document.createElement('span');
+                titulo.className = 'item-carrinho-nome';
+                titulo.textContent = item.nome;
+
+                const btnRemover = document.createElement('button');
+                btnRemover.type = 'button';
+                btnRemover.className = 'btn-remover';
+                btnRemover.textContent = 'Remover';
+                btnRemover.addEventListener('click', () => removerServico(item.id));
+
+                topo.appendChild(titulo);
+                topo.appendChild(btnRemover);
+
+                const base = document.createElement('div');
+                base.className = 'item-carrinho-base';
+
+                const controles = document.createElement('div');
+                controles.className = 'controles-qtd';
+
+                const btnMenos = document.createElement('button');
+                btnMenos.type = 'button';
+                btnMenos.className = 'btn-qtd';
+                btnMenos.textContent = '-';
+                btnMenos.addEventListener('click', () => alterarQuantidade(item.id, -1));
+
+                const qtdTexto = document.createElement('span');
+                qtdTexto.textContent = String(item.quantidade);
+
+                const btnMais = document.createElement('button');
+                btnMais.type = 'button';
+                btnMais.className = 'btn-qtd';
+                btnMais.textContent = '+';
+                btnMais.addEventListener('click', () => alterarQuantidade(item.id, 1));
+
+                controles.appendChild(btnMenos);
+                controles.appendChild(qtdTexto);
+                controles.appendChild(btnMais);
+
+                const subtotalEl = document.createElement('span');
+                subtotalEl.className = 'subtotal-linha';
+                subtotalEl.textContent = formatarMoeda(subtotal);
+
+                base.appendChild(controles);
+                base.appendChild(subtotalEl);
+
+                li.appendChild(topo);
+                li.appendChild(base);
+                listaCarrinho.appendChild(li);
+            });
+
+            totalOrcamentoEl.textContent = formatarMoeda(calcularTotal());
+        }
+
+        botoesAdicionar.forEach((botao) => {
+            botao.addEventListener('click', () => {
+                const { id, nome, preco } = botao.dataset;
+                adicionarServico(id, nome, preco);
+            });
+        });
+
+        btnEnviarWhatsapp.addEventListener('click', () => {
+            if (carrinho.length === 0) {
+                alertaOrcamento.textContent = 'Adicione pelo menos um serviço ao carrinho antes de enviar o orçamento.';
+                alertaOrcamento.className = 'alerta-orcamento erro';
+                return;
+            }
+
+            const nome = document.getElementById('nomeSolicitante').value.trim();
+            const bairro = document.getElementById('bairroSolicitante').value.trim();
+            const obs = document.getElementById('observacoesOrcamento').value.trim();
+
+            if (!nome || !bairro) {
+                alertaOrcamento.textContent = 'Preencha seu nome e bairro/cidade para identificar o atendimento.';
+                alertaOrcamento.className = 'alerta-orcamento erro';
+                return;
+            }
+
+            alertaOrcamento.className = 'alerta-orcamento';
+            alertaOrcamento.textContent = '';
+
+            const linhasServicos = carrinho.map((item) => {
+                const subtotal = formatarMoeda(item.preco * item.quantidade);
+                return `• ${item.quantidade}x ${item.nome} — ${subtotal}`;
+            }).join('\n');
+
+            const totalFormatado = formatarMoeda(calcularTotal());
+
+            let mensagem = `Olá, RefriBELO! Gostaria de solicitar um orçamento:\n\n` +
+                `*Cliente:* ${nome}\n` +
+                `*Localização:* ${bairro}\n\n` +
+                `*Serviços selecionados:*\n${linhasServicos}\n\n` +
+                `*Total estimado:* ${totalFormatado}`;
+
+            if (obs) {
+                mensagem += `\n*Observações:* ${obs}`;
+            }
+
+            const urlWhatsapp = `https://wa.me/${WHATSAPP_ATENDENTE}?text=${encodeURIComponent(mensagem)}`;
+            window.open(urlWhatsapp, '_blank', 'noopener,noreferrer');
+        });
+    </script>
+</body>
+</html>

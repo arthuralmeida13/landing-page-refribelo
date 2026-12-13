@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça em detalhes os serviços de instalação, higienização, manutenção e refrigeração comercial da RefriBELO.">
+    <title>Serviços | RefriBELO Climatização e Refrigeração</title>
+
+    <!-- Fonte Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS principal do site -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Estilos específicos para os filtros e cards detalhados desta página -->
+    <style>
+        .page-banner {
+            background: linear-gradient(135deg, var(--cor-secundaria) 0%, #1e3a8a 100%);
+            color: var(--cor-branco);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .page-banner h1 {
+            font-size: 2.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .page-banner p {
+            max-width: 680px;
+            margin: 0 auto;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .filtros-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .filtro-btn {
+            background-color: var(--cor-branco);
+            color: var(--cor-secundaria);
+            border: 1px solid #cbd5e1;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .filtro-btn:hover,
+        .filtro-btn.ativo {
+            background-color: var(--cor-primaria);
+            color: var(--cor-branco);
+            border-color: var(--cor-primaria);
+        }
+
+        .detalhe-servico-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .detalhe-card {
+            background-color: var(--cor-branco);
+            border-radius: var(--raio-borda);
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .detalhe-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .detalhe-corpo {
+            padding: 1.5rem;
+        }
+
+        .badge-categoria {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: var(--cor-primaria-escura);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            margin-bottom: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        .detalhe-corpo h2 {
+            font-size: 1.3rem;
+            color: var(--cor-secundaria);
+            margin-bottom: 0.6rem;
+        }
+
+        .detalhe-corpo p {
+            color: var(--cor-texto-suave);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .lista-incluso {
+            list-style: none;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1rem;
+            margin-bottom: 1.4rem;
+            font-size: 0.9rem;
+            color: var(--cor-texto);
+        }
+
+        .lista-incluso li {
+            margin-bottom: 0.45rem;
+        }
+
+        .detalhe-rodape {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+        }
+
+        .detalhe-rodape .btn-primario {
+            display: block;
+            text-align: center;
+        }
+
+        .oculto {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. BARRA SUPERIOR -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">❄️ Refri<span>BELO</span></a>
+
+            <button class="menu-mobile-btn" id="btnMenuMobile" aria-label="Abrir menu">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="servicos.html">Serviços</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="contate-nos.html">Contate-nos</a></li>
+                <li><a href="orcamento.html" class="btn-orcamento-nav">Orçamento Rápido</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2. CABEÇALHO DA PÁGINA -->
+    <main>
+        <section class="page-banner">
+            <h1>Serviços de Refrigeração e Climatização</h1>
+            <p>Soluções técnicas completas para residências, comércios e empresas, executadas com foco em eficiência energética, durabilidade e segurança.</p>
+        </section>
+
+        <!-- 3. CATÁLOGO DETALHADO COM FILTRO -->
+        <section aria-label="Lista detalhada de serviços">
+            <div class="filtros-container" role="group" aria-label="Filtrar serviços por categoria">
+                <button class="filtro-btn ativo" data-filtro="todos">Todos os Serviços</button>
+                <button class="filtro-btn" data-filtro="residencial">Residencial</button>
+                <button class="filtro-btn" data-filtro="manutencao">Higienização e Manutenção</button>
+                <button class="filtro-btn" data-filtro="comercial">Comercial</button>
+            </div>
+
+            <div class="detalhe-servico-grid" id="gridServicos">
+                <!-- Serviço 1 -->
+                <article class="detalhe-card" data-categoria="residencial">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" alt="Instalação de aparelho Split">
+                        <div class="detalhe-corpo">
+                            <span class="badge-categoria">Residencial</span>
+                            <h2>Instalação de Ar-Condicionado Split</h2>
+                            <p>Montagem completa de equipamentos Hi-Wall, Cassete ou Piso-Teto seguindo especificações do fabricante para preservar a garantia.</p>
+                            <ul class="lista-incluso">
+                                <li>✓ Dimensionamento e posicionamento ideal do fluxo de ar</li>
+                                <li>✓ Vácuo no sistema e teste de estanqueidade</li>
+                                <li>✓ Teste de funcionamento e orientações de uso</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="detalhe-rodape">
+                        <a href="orcamento.html" class="btn-primario">Pedir Orçamento de Instalação</a>
+                    </div>
+                </article>
+
+                <!-- Serviço 2 -->
+                <article class="detalhe-card" data-categoria="manutencao">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80" alt="Higienização e limpeza de evaporadora">
+                        <div class="detalhe-corpo">
+                            <span class="badge-categoria">Higienização e Manutenção</span>
+                            <h2>Limpeza Química e Higienização</h2>
+                            <p>Remoção de poeira, mofo, bactérias e odores da evaporadora e serpentinas, favorecendo um ar mais saudável e menor gasto de luz.</p>
+                            <ul class="lista-incluso">
+                                <li>✓ Lavagem de filtros, bandeja de dreno e turbina</li>
+                                <li>✓ Aplicação de produtos bactericidas adequados</li>
+                                <li>✓ Verificação de correntes elétricas e rendimento</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="detalhe-rodape">
+                        <a href="orcamento.html" class="btn-primario">Agendar Higienização</a>
+                    </div>
+                </article>
+
+                <!-- Serviço 3 -->
+                <article class="detalhe-card" data-categoria="manutencao">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=600&q=80" alt="Diagnóstico técnico e manutenção corretiva">
+                        <div class="detalhe-corpo">
+                            <span class="badge-categoria">Higienização e Manutenção</span>
+                            <h2>Manutenção Corretiva e Carga de Gás</h2>
+                            <p>Identificação de falhas, correção de vazamentos, troca de componentes e reposição de fluido refrigerante com precisão técnica.</p>
+                            <ul class="lista-incluso">
+                                <li>✓ Diagnóstico de códigos de erro e placas eletrônicas</li>
+                                <li>✓ Detecção e reparo de vazamentos na linha frigorígena</li>
+                                <li>✓ Recarga de fluido refrigerante por balança/pressão</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="detalhe-rodape">
+                        <a href="orcamento.html" class="btn-primario">Solicitar Diagnóstico</a>
+                    </div>
+                </article>
+
+                <!-- Serviço 4 -->
+                <article class="detalhe-card" data-categoria="comercial">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80" alt="Refrigeração comercial e balcões refrigerados">
+                        <div class="detalhe-corpo">
+                            <span class="badge-categoria">Comercial</span>
+                            <h2>Refrigeração Comercial e Câmaras Frias</h2>
+                            <p>Atendimento para mercados, restaurantes, farmácias e escritórios, mantendo a estabilidade térmica de câmaras, expositores e climatizadores.</p>
+                            <ul class="lista-incluso">
+                                <li>✓ Manutenção em balcões expositores, freezers e câmaras</li>
+                                <li>✓ Planos periódicos para evitar paradas críticas</li>
+                                <li>✓ Suporte técnico ágil para operação contínua</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="detalhe-rodape">
+                        <a href="orcamento.html" class="btn-primario">Consultar Atendimento Comercial</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. RODAPÉ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>❄️ RefriBELO</h4>
+                <p>Climatização inteligente, instalação e manutenção preventiva com qualidade garantida.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="servicos.html">Serviços</a></li>
+                    <li><a href="feedback.html">Feedback de Clientes</a></li>
+                    <li><a href="orcamento.html">Orçamento Rápido</a></li>
+                    <li><a href="contate-nos.html">Contate-nos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Atendimento</h4>
+                <ul>
+                    <li>Segunda a Sexta: 08h às 18h</li>
+                    <li>Sábado: 08h às 13h</li>
+                    <li>WhatsApp: (98) 99999-9999</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 RefriBELO Refrigeração e Climatização. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script global (menu mobile, etc.) -->
+    <script src="js/script.js"></script>
+
+    <!-- Filtro local de categorias da página de serviços -->
+    <script>
+        const botoesFiltro = document.querySelectorAll('.filtro-btn');
+        const cardsServico = document.querySelectorAll('.detalhe-card');
+
+        botoesFiltro.forEach((botao) => {
+            botao.addEventListener('click', () => {
+                const categoriaSelecionada = botao.dataset.filtro;
+
+                botoesFiltro.forEach((btn) => btn.classList.remove('ativo'));
+                botao.classList.add('ativo');
+
+                cardsServico.forEach((card) => {
+                    const categoriaCard = card.dataset.categoria;
+                    const deveExibir = categoriaSelecionada === 'todos' || categoriaCard === categoriaSelecionada;
+                    card.classList.toggle('oculto', !deveExibir);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
