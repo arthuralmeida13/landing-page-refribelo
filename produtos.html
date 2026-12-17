@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Confira os produtos físicos de refrigeração e climatização à venda na RefriBELO: aparelhos Split, insumos, peças e equipamentos comerciais.">
+    <title>Produtos | RefriBELO Climatização e Refrigeração</title>
+
+    <!-- Fonte Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS principal do site -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Estilos específicos para os filtros e cards de produtos desta página -->
+    <style>
+        .page-banner {
+            background: linear-gradient(135deg, var(--cor-secundaria) 0%, #1e3a8a 100%);
+            color: var(--cor-branco);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .page-banner h1 {
+            font-size: 2.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .page-banner p {
+            max-width: 680px;
+            margin: 0 auto;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .filtros-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .filtro-btn {
+            background-color: var(--cor-branco);
+            color: var(--cor-secundaria);
+            border: 1px solid #cbd5e1;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .filtro-btn:hover,
+        .filtro-btn.ativo {
+            background-color: var(--cor-primaria);
+            color: var(--cor-branco);
+            border-color: var(--cor-primaria);
+        }
+
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .produto-card {
+            background-color: var(--cor-branco);
+            border-radius: var(--raio-borda);
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .produto-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background-color: #e2e8f0;
+        }
+
+        .produto-corpo {
+            padding: 1.5rem;
+        }
+
+        .badge-categoria {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: var(--cor-primaria-escura);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            margin-bottom: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        .produto-corpo h2 {
+            font-size: 1.25rem;
+            color: var(--cor-secundaria);
+            margin-bottom: 0.55rem;
+        }
+
+        .produto-corpo p {
+            color: var(--cor-texto-suave);
+            font-size: 0.93rem;
+            line-height: 1.55;
+            margin-bottom: 1rem;
+        }
+
+        .especificacoes-lista {
+            list-style: none;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 0.9rem;
+            margin-bottom: 1.1rem;
+            font-size: 0.88rem;
+            color: var(--cor-texto);
+        }
+
+        .especificacoes-lista li {
+            margin-bottom: 0.4rem;
+        }
+
+        .preco-produto {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--cor-primaria-escura);
+        }
+
+        .produto-rodape {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+        }
+
+        .produto-rodape .btn-primario {
+            display: block;
+            text-align: center;
+        }
+
+        .oculto {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. BARRA SUPERIOR -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">❄️ Refri<span>BELO</span></a>
+
+            <button class="menu-mobile-btn" id="btnMenuMobile" aria-label="Abrir menu">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="servicos.html">Serviços</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="contate-nos.html">Contate-nos</a></li>
+                <li><a href="orcamento.html" class="btn-orcamento-nav">Orçamento Rápido</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2. CABEÇALHO DA PÁGINA -->
+    <main>
+        <section class="page-banner">
+            <h1>Produtos de Refrigeração e Climatização</h1>
+            <p>Equipamentos, peças e insumos selecionados para instalação, manutenção e refrigeração residencial e comercial com procedência garantida.</p>
+        </section>
+
+        <!-- 3. CATÁLOGO DE PRODUTOS COM FILTRO -->
+        <section aria-label="Catálogo de produtos físicos">
+            <div class="filtros-container" role="group" aria-label="Filtrar produtos por categoria">
+                <button class="filtro-btn ativo" data-filtro="todos">Todos os Produtos</button>
+                <button class="filtro-btn" data-filtro="climatizadores">Ar-Condicionado</button>
+                <button class="filtro-btn" data-filtro="insumos">Gás, Tubos e Insumos</button>
+                <button class="filtro-btn" data-filtro="comercial">Expositores e Comercial</button>
+            </div>
+
+            <div class="produtos-grid" id="gridProdutos">
+                <!-- Produto 1 -->
+                <article class="produto-card" data-categoria="climatizadores">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" alt="Aparelho de ar-condicionado Split Hi-Wall">
+                        <div class="produto-corpo">
+                            <span class="badge-categoria">Ar-Condicionado</span>
+                            <h2>Split Hi-Wall Inverter 12.000 BTUs</h2>
+                            <p>Ideal para quartos e salas de médio porte, unindo economia de energia, operação silenciosa e climatização estável.</p>
+                            <ul class="especificacoes-lista">
+                                <li>• Ciclo: Frio / Tecnologia Inverter</li>
+                                <li>• Tensão: 220V</li>
+                                <li>• Garantia do fabricante</li>
+                            </ul>
+                            <span class="preco-produto">R$ 2.150,00</span>
+                        </div>
+                    </div>
+                    <div class="produto-rodape">
+                        <a href="orcamento.html" class="btn-primario">Consultar Disponibilidade</a>
+                    </div>
+                </article>
+
+                <!-- Produto 2 -->
+                <article class="produto-card" data-categoria="climatizadores">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80" alt="Aparelho Split de maior capacidade">
+                        <div class="produto-corpo">
+                            <span class="badge-categoria">Ar-Condicionado</span>
+                            <h2>Split Hi-Wall 24.000 BTUs</h2>
+                            <p>Indicado para ambientes amplos, escritórios ou espaços integrados que exigem maior vazão de ar e resfriamento rápido.</p>
+                            <ul class="especificacoes-lista">
+                                <li>• Capacidade: 24.000 BTUs</li>
+                                <li>• Tensão: 220V</li>
+                                <li>• Pronto para instalação residencial ou comercial</li>
+                            </ul>
+                            <span class="preco-produto">R$ 3.490,00</span>
+                        </div>
+                    </div>
+                    <div class="produto-rodape">
+                        <a href="orcamento.html" class="btn-primario">Consultar Disponibilidade</a>
+                    </div>
+                </article>
+
+                <!-- Produto 3 -->
+                <article class="produto-card" data-categoria="insumos">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=600&q=80" alt="Cilindro de fluido refrigerante e insumos técnicos">
+                        <div class="produto-corpo">
+                            <span class="badge-categoria">Gás, Tubos e Insumos</span>
+                            <h2>Fluido Refrigerante R-410A (Cilindro 900g)</h2>
+                            <p>Gás refrigerante de alta pureza voltado para sistemas Split e Inverter compatíveis, ideal para reposições e cargas técnicas.</p>
+                            <ul class="especificacoes-lista">
+                                <li>• Tipo: R-410A</li>
+                                <li>• Peso líquido: 900g</li>
+                                <li>• Uso técnico especializado</li>
+                            </ul>
+                            <span class="preco-produto">R$ 145,00</span>
+                        </div>
+                    </div>
+                    <div class="produto-rodape">
+                        <a href="orcamento.html" class="btn-primario">Consultar Disponibilidade</a>
+                    </div>
+                </article>
+
+                <!-- Produto 4 -->
+                <article class="produto-card" data-categoria="insumos">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80" alt="Kit de tubulação de cobre e isolamento térmico">
+                        <div class="produto-corpo">
+                            <span class="badge-categoria">Gás, Tubos e Insumos</span>
+                            <h2>Kit Tubulação de Cobre + Esponjoso (5m)</h2>
+                            <p>Conjunto com tubos de cobre e isolamento térmico revestido para interligação segura entre unidade evaporadora e condensadora.</p>
+                            <ul class="especificacoes-lista">
+                                <li>• Comprimento: 5 metros</li>
+                                <li>• Isolamento térmico de alta densidade</li>
+                                <li>• Resistente às variações externas</li>
+                            </ul>
+                            <span class="preco-produto">R$ 260,00</span>
+                        </div>
+                    </div>
+                    <div class="produto-rodape">
+                        <a href="orcamento.html" class="btn-primario">Consultar Disponibilidade</a>
+                    </div>
+                </article>
+
+                <!-- Produto 5 -->
+                <article class="produto-card" data-categoria="insumos">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" alt="Suporte metálico para unidade condensadora externa">
+                        <div class="produto-corpo">
+                            <span class="badge-categoria">Gás, Tubos e Insumos</span>
+                            <h2>Suporte Metálico Reforçado para Condensadora</h2>
+                            <p>Estrutura com pintura eletrostática e coxins antivibração para fixação firme de condensadoras em fachadas e paredes.</p>
+                            <ul class="especificacoes-lista">
+                                <li>• Aço reforçado com tratamento anticorrosivo</li>
+                                <li>• Acompanha buchas e coxins de borracha</li>
+                                <li>• Compatível com linhas Split padrão</li>
+                            </ul>
+                            <span class="preco-produto">R$ 75,00</span>
+                        </div>
+                    </div>
+                    <div class="produto-rodape">
+                        <a href="orcamento.html" class="btn-primario">Consultar Disponibilidade</a>
+                    </div>
+                </article>
+
+                <!-- Produto 6 -->
+                <article class="produto-card" data-categoria="comercial">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80" alt="Cervejeira e expositor refrigerado comercial">
+                        <div class="produto-corpo">
+                            <span class="badge-categoria">Expositores e Comercial</span>
+                            <h2>Expositor Refrigerado Vertical 300L</h2>
+                            <p>Equipamento robusto para bares, lanchonetes, conveniências e mercearias, mantendo bebidas e itens na temperatura ideal.</p>
+                            <ul class="especificacoes-lista">
+                                <li>• Capacidade: 300 litros</li>
+                                <li>• Porta com fechamento automático e iluminação</li>
+                                <li>• Uso comercial contínuo</li>
+                            </ul>
+                            <span class="preco-produto">R$ 3.890,00</span>
+                        </div>
+                    </div>
+                    <div class="produto-rodape">
+                        <a href="orcamento.html" class="btn-primario">Consultar Disponibilidade</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. RODAPÉ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>❄️ RefriBELO</h4>
+                <p>Climatização inteligente, instalação e manutenção preventiva com qualidade garantida.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="servicos.html">Serviços</a></li>
+                    <li><a href="produtos.html">Produtos</a></li>
+                    <li><a href="feedback.html">Feedback de Clientes</a></li>
+                    <li><a href="orcamento.html">Orçamento Rápido</a></li>
+                    <li><a href="contate-nos.html">Contate-nos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Atendimento</h4>
+                <ul>
+                    <li>Segunda a Sexta: 08h às 18h</li>
+                    <li>Sábado: 08h às 13h</li>
+                    <li>WhatsApp: (98) 99999-9999</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 RefriBELO Refrigeração e Climatização. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script global (menu mobile, etc.) -->
+    <script src="js/script.js"></script>
+
+    <!-- Filtro local de categorias da página de produtos -->
+    <script>
+        const botoesFiltro = document.querySelectorAll('.filtro-btn');
+        const cardsProduto = document.querySelectorAll('.produto-card');
+
+        botoesFiltro.forEach((botao) => {
+            botao.addEventListener('click', () => {
+                const categoriaSelecionada = botao.dataset.filtro;
+
+                botoesFiltro.forEach((btn) => btn.classList.remove('ativo'));
+                botao.classList.add('ativo');
+
+                cardsProduto.forEach((card) => {
+                    const categoriaCard = card.dataset.categoria;
+                    const deveExibir = categoriaSelecionada === 'todos' || categoriaCard === categoriaSelecionada;
+                    card.classList.toggle('oculto', !deveExibir);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
