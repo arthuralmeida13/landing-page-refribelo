@@ -176,87 +176,7 @@
                 <button class="filtro-btn" data-filtro="comercial">Comercial</button>
             </div>
 
-            <div class="detalhe-servico-grid" id="gridServicos">
-                <!-- Serviço 1 -->
-                <article class="detalhe-card" data-categoria="residencial">
-                    <div>
-                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" alt="Instalação de aparelho Split">
-                        <div class="detalhe-corpo">
-                            <span class="badge-categoria">Residencial</span>
-                            <h2>Instalação de Ar-Condicionado Split</h2>
-                            <p>Montagem completa de equipamentos Hi-Wall, Cassete ou Piso-Teto seguindo especificações do fabricante para preservar a garantia.</p>
-                            <ul class="lista-incluso">
-                                <li>✓ Dimensionamento e posicionamento ideal do fluxo de ar</li>
-                                <li>✓ Vácuo no sistema e teste de estanqueidade</li>
-                                <li>✓ Teste de funcionamento e orientações de uso</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="detalhe-rodape">
-                        <a href="orcamento.html" class="btn-primario">Pedir Orçamento de Instalação</a>
-                    </div>
-                </article>
-
-                <!-- Serviço 2 -->
-                <article class="detalhe-card" data-categoria="manutencao">
-                    <div>
-                        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80" alt="Higienização e limpeza de evaporadora">
-                        <div class="detalhe-corpo">
-                            <span class="badge-categoria">Higienização e Manutenção</span>
-                            <h2>Limpeza Química e Higienização</h2>
-                            <p>Remoção de poeira, mofo, bactérias e odores da evaporadora e serpentinas, favorecendo um ar mais saudável e menor gasto de luz.</p>
-                            <ul class="lista-incluso">
-                                <li>✓ Lavagem de filtros, bandeja de dreno e turbina</li>
-                                <li>✓ Aplicação de produtos bactericidas adequados</li>
-                                <li>✓ Verificação de correntes elétricas e rendimento</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="detalhe-rodape">
-                        <a href="orcamento.html" class="btn-primario">Agendar Higienização</a>
-                    </div>
-                </article>
-
-                <!-- Serviço 3 -->
-                <article class="detalhe-card" data-categoria="manutencao">
-                    <div>
-                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=600&q=80" alt="Diagnóstico técnico e manutenção corretiva">
-                        <div class="detalhe-corpo">
-                            <span class="badge-categoria">Higienização e Manutenção</span>
-                            <h2>Manutenção Corretiva e Carga de Gás</h2>
-                            <p>Identificação de falhas, correção de vazamentos, troca de componentes e reposição de fluido refrigerante com precisão técnica.</p>
-                            <ul class="lista-incluso">
-                                <li>✓ Diagnóstico de códigos de erro e placas eletrônicas</li>
-                                <li>✓ Detecção e reparo de vazamentos na linha frigorígena</li>
-                                <li>✓ Recarga de fluido refrigerante por balança/pressão</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="detalhe-rodape">
-                        <a href="orcamento.html" class="btn-primario">Solicitar Diagnóstico</a>
-                    </div>
-                </article>
-
-                <!-- Serviço 4 -->
-                <article class="detalhe-card" data-categoria="comercial">
-                    <div>
-                        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80" alt="Refrigeração comercial e balcões refrigerados">
-                        <div class="detalhe-corpo">
-                            <span class="badge-categoria">Comercial</span>
-                            <h2>Refrigeração Comercial e Câmaras Frias</h2>
-                            <p>Atendimento para mercados, restaurantes, farmácias e escritórios, mantendo a estabilidade térmica de câmaras, expositores e climatizadores.</p>
-                            <ul class="lista-incluso">
-                                <li>✓ Manutenção em balcões expositores, freezers e câmaras</li>
-                                <li>✓ Planos periódicos para evitar paradas críticas</li>
-                                <li>✓ Suporte técnico ágil para operação contínua</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="detalhe-rodape">
-                        <a href="orcamento.html" class="btn-primario">Consultar Atendimento Comercial</a>
-                    </div>
-                </article>
-            </div>
+            <div class="detalhe-servico-grid" id="listaServicos"></div>
         </section>
     </main>
 
@@ -294,8 +214,38 @@
     <!-- Script global (menu mobile, etc.) -->
     <script src="js/script.js"></script>
 
+    <!-- Script para o catálogo de serviços -->
+    <script src="js/catalogo.js"></script>
+
     <!-- Filtro local de categorias da página de serviços -->
     <script>
+        const listaServicos = document.getElementById('listaServicos');
+const servicos = (window.CATALOGO_REFRIBELO && CATALOGO_REFRIBELO.servicos) || [];
+
+servicos.forEach((serv) => {
+    const specsHtml = (serv.destaques || []).map((item) => `<li>• ${item}</li>`).join('');
+    const precoFormatado = Number(serv.preco || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
+
+    listaServicos.innerHTML += `
+        <article class="detalhe-card" data-categoria="${serv.categoria || 'todos'}">
+            <div class="detalhe-corpo">
+                <span class="badge-categoria">${serv.categoriaLabel || 'Serviço'}</span>
+                <h2>${serv.nome}</h2>
+                <p>${serv.resumo || ''}</p>
+                <ul class="lista-incluso">${specsHtml}</ul>
+                <strong>${precoFormatado}</strong>
+            </div>
+            <div class="detalhe-rodape">
+                <a href="orcamento.html?item=${serv.id}" class="btn-primario">${serv.ctaTexto || 'Solicitar Orçamento'}</a>
+            </div>
+        </article>
+    `;
+});
+
+        // Busca os cards DEPOIS de criá-los para o filtro funcionar
         const botoesFiltro = document.querySelectorAll('.filtro-btn');
         const cardsServico = document.querySelectorAll('.detalhe-card');
 
@@ -314,5 +264,3 @@
             });
         });
     </script>
-</body>
-</html>

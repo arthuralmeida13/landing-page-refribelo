@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Monte seu orçamento rápido com a RefriBELO adicionando os serviços desejados e envie direto pelo WhatsApp.">
+    <meta name="description" content="Monte seu orçamento rápido com a RefriBELO escolhendo entre Serviços e Produtos e envie direto pelo WhatsApp.">
     <title>Orçamento Rápido | RefriBELO Climatização e Refrigeração</title>
 
     <!-- Fonte Google Fonts: Inter -->
@@ -42,16 +42,64 @@
             align-items: start;
         }
 
-        .catalogo-servicos {
+        .abas-tipo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .aba-btn {
+            background-color: var(--cor-branco);
+            color: var(--cor-secundaria);
+            border: 1px solid #cbd5e1;
+            padding: 0.65rem 1.25rem;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .aba-btn:hover,
+        .aba-btn.ativa {
+            background-color: var(--cor-primaria);
+            color: var(--cor-branco);
+            border-color: var(--cor-primaria);
+        }
+
+        .grupo-catalogo {
+            margin-bottom: 2rem;
+        }
+
+        .grupo-titulo {
+            font-size: 1.25rem;
+            color: var(--cor-secundaria);
+            margin-bottom: 1rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .grupo-contador {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--cor-texto-suave);
+        }
+
+        .catalogo-itens {
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
+            gap: 1rem;
         }
 
         .item-catalogo {
             background-color: var(--cor-branco);
             border-radius: var(--raio-borda);
-            padding: 1.5rem;
+            padding: 1.35rem 1.5rem;
             box-shadow: var(--sombra-suave);
             display: flex;
             justify-content: space-between;
@@ -60,17 +108,37 @@
             border: 1px solid #e2e8f0;
         }
 
-        .item-info h2 {
-            font-size: 1.15rem;
+        .badge-tipo {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            margin-bottom: 0.45rem;
+        }
+
+        .badge-servico {
+            background-color: #e0f2fe;
+            color: var(--cor-primaria-escura);
+        }
+
+        .badge-produto {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .item-info h3 {
+            font-size: 1.1rem;
             color: var(--cor-secundaria);
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.3rem;
         }
 
         .item-info p {
             font-size: 0.9rem;
             color: var(--cor-texto-suave);
             line-height: 1.5;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.55rem;
         }
 
         .preco-estimado {
@@ -161,6 +229,13 @@
             font-weight: 600;
             color: var(--cor-secundaria);
             font-size: 0.92rem;
+        }
+
+        .item-carrinho-tipo {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--cor-texto-suave);
+            margin-top: 0.15rem;
         }
 
         .btn-remover {
@@ -284,6 +359,10 @@
             color: #991b1b;
         }
 
+        .oculto {
+            display: none;
+        }
+
         @media (max-width: 900px) {
             .orcamento-layout {
                 grid-template-columns: 1fr;
@@ -317,7 +396,7 @@
                 <li><a href="servicos.html">Serviços</a></li>
                 <li><a href="produtos.html">Produtos</a></li>
                 <li><a href="feedback.html">Feedback</a></li>
-                <li><a href="https://wa.me/5598999999999?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20RefriBELO%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer">Contate-nos</a></li>
+                <li><a href="contate-nos.html">Contate-nos</a></li>
                 <li><a href="orcamento.html" class="btn-orcamento-nav">Orçamento Rápido</a></li>
             </ul>
         </nav>
@@ -327,88 +406,46 @@
     <main>
         <section class="page-banner">
             <h1>Monte Seu Orçamento Rápido</h1>
-            <p>Adicione os serviços desejados ao seu carrinho de orçamento, ajuste as quantidades e envie tudo direto para o WhatsApp da RefriBELO.</p>
+            <p>Navegue pelas categorias de Serviços e Produtos, adicione o que precisar ao carrinho e envie tudo formatado direto para o WhatsApp da RefriBELO.</p>
         </section>
 
-        <!-- 3. CATÁLOGO + CARRINHO -->
-        <section aria-label="Catálogo de serviços e carrinho de orçamento">
-            <div class="orcamento-layout">
-                <!-- Catálogo com valores fictícios -->
-                <div class="catalogo-servicos" id="catalogoServicos">
-                    <article class="item-catalogo">
-                        <div class="item-info">
-                            <h2>Instalação Split Hi-Wall (até 12.000 BTUs)</h2>
-                            <p>Instalação residencial padrão com teste de estanqueidade, vácuo no sistema e verificação operacional.</p>
-                            <span class="preco-estimado">R$ 380,00</span>
-                        </div>
-                        <button type="button" class="btn-adicionar" data-id="split-12k" data-nome="Instalação Split Hi-Wall (até 12.000 BTUs)" data-preco="380">
-                            + Adicionar
-                        </button>
-                    </article>
+        <!-- 3. CATEGORIAS + CARRINHO -->
+        <section aria-label="Seleção de serviços e produtos e carrinho de orçamento">
+                <div class="orcamento-layout">
+                    <!-- Coluna esquerda: categorias transportadas automaticamente -->
+                    <div class="orcamento-catalogo">
+                    <div class="abas-tipo" role="tablist" aria-label="Filtrar por categoria">
+                        <button type="button" class="aba-btn ativa" data-aba="todos">Todos</button>
+                        <button type="button" class="aba-btn" data-aba="servicos">Serviços</button>
+                        <button type="button" class="aba-btn" data-aba="produtos">Produtos</button>
+                    </div>
 
-                    <article class="item-catalogo">
-                        <div class="item-info">
-                            <h2>Instalação Split Hi-Wall (18.000 a 30.000 BTUs)</h2>
-                            <p>Instalação de aparelhos de maior capacidade para salas amplas ou ambientes comerciais leves.</p>
-                            <span class="preco-estimado">R$ 520,00</span>
+                    <div id="blocoServicos" class="grupo-catalogo">
+                        <div class="grupo-titulo">
+                            <h2>Serviços</h2>
+                            <span class="grupo-contador" id="contadorServicos">0 serviços</span>
                         </div>
-                        <button type="button" class="btn-adicionar" data-id="split-30k" data-nome="Instalação Split Hi-Wall (18.000 a 30.000 BTUs)" data-preco="520">
-                            + Adicionar
-                        </button>
-                    </article>
+                        <div id="listaServicosOrcamento" class="catalogo-itens"></div>
+                    </div>
 
-                    <article class="item-catalogo">
-                        <div class="item-info">
-                            <h2>Higienização e Limpeza Química Completa</h2>
-                            <p>Limpeza aprofundada de filtros, turbina, bandeja e serpentina para melhorar a qualidade do ar e o desempenho.</p>
-                            <span class="preco-estimado">R$ 190,00</span>
+                    <div id="blocoProdutos" class="grupo-catalogo">
+                        <div class="grupo-titulo">
+                            <h2>Produtos</h2>
+                            <span class="grupo-contador" id="contadorProdutos">0 produtos</span>
                         </div>
-                        <button type="button" class="btn-adicionar" data-id="higienizacao" data-nome="Higienização e Limpeza Química Completa" data-preco="190">
-                            + Adicionar
-                        </button>
-                    </article>
-
-                    <article class="item-catalogo">
-                        <div class="item-info">
-                            <h2>Manutenção Corretiva e Diagnóstico Técnico</h2>
-                            <p>Avaliação de falhas, testes elétricos e reparos pontuais em equipamentos residenciais ou comerciais.</p>
-                            <span class="preco-estimado">R$ 150,00</span>
-                        </div>
-                        <button type="button" class="btn-adicionar" data-id="corretiva" data-nome="Manutenção Corretiva e Diagnóstico Técnico" data-preco="150">
-                            + Adicionar
-                        </button>
-                    </article>
-
-                    <article class="item-catalogo">
-                        <div class="item-info">
-                            <h2>Recarga de Fluido Refrigerante</h2>
-                            <p>Verificação de pressão, detecção de pontos críticos e reposição de fluido refrigerante compatível.</p>
-                            <span class="preco-estimado">R$ 220,00</span>
-                        </div>
-                        <button type="button" class="btn-adicionar" data-id="carga-gas" data-nome="Recarga de Fluido Refrigerante" data-preco="220">
-                            + Adicionar
-                        </button>
-                    </article>
-
-                    <article class="item-catalogo">
-                        <div class="item-info">
-                            <h2>Manutenção Preventiva — Refrigeração Comercial</h2>
-                            <p>Revisão periódica para balcões expositores, freezers, câmaras frias e sistemas de climatização empresarial.</p>
-                            <span class="preco-estimado">R$ 290,00</span>
-                        </div>
-                        <button type="button" class="btn-adicionar" data-id="comercial-prev" data-nome="Manutenção Preventiva — Refrigeração Comercial" data-preco="290">
-                            + Adicionar
-                        </button>
-                    </article>
+                        <div id="listaProdutosOrcamento" class="catalogo-itens"></div>
+                    </div>
                 </div>
 
-                <!-- Carrinho de Orçamento -->
-                <aside class="carrinho-box" aria-label="Carrinho de serviços selecionados">
+<!-- Mantenha aqui o seu <aside class="carrinho-box"> existente -->
+
+                <!-- Coluna direita: carrinho de orçamento -->
+                <aside class="carrinho-box" aria-label="Carrinho de serviços e produtos selecionados">
                     <h2>Seu Carrinho de Orçamento</h2>
-                    <p class="aviso-ficticio">*Valores de referência fictícios para simulação. O valor final pode variar conforme metragem de tubulação, altura e condições do local.</p>
+                    <p class="aviso-ficticio">*Valores de referência fictícios para simulação. Sujeito à confirmação de estoque e avaliação técnica no local.</p>
 
                     <div id="estadoVazio" class="carrinho-vazio">
-                        Nenhum serviço adicionado ainda. Clique em <strong>+ Adicionar</strong> nos serviços ao lado.
+                        Nenhum serviço ou produto adicionado ainda. Clique em <strong>+ Adicionar</strong> nos itens ao lado.
                     </div>
 
                     <ul class="lista-carrinho" id="listaCarrinho"></ul>
@@ -457,6 +494,7 @@
                 <ul>
                     <li><a href="index.html">Início</a></li>
                     <li><a href="servicos.html">Serviços</a></li>
+                    <li><a href="produtos.html">Produtos</a></li>
                     <li><a href="feedback.html">Feedback de Clientes</a></li>
                     <li><a href="orcamento.html">Orçamento Rápido</a></li>
                     <li><a href="contate-nos.html">Contate-nos</a></li>
@@ -479,13 +517,24 @@
     <!-- Script global (menu mobile, etc.) -->
     <script src="js/script.js"></script>
 
-    <!-- Lógica do carrinho e envio para o WhatsApp -->
+    <!-- Catálogo compartilhado com servicos.html e produtos.html -->
+    <script src="js/catalogo.js"></script>
+
+    <!-- Lógica das categorias, carrinho e envio para o WhatsApp -->
     <script>
+
         // Substitua pelo número real do atendente com DDI (55) + DDD + número, sem espaços ou traços
         const WHATSAPP_ATENDENTE = '5598999999999';
 
         const carrinho = [];
-        const botoesAdicionar = document.querySelectorAll('.btn-adicionar');
+        const listaServicosOrcamento = document.getElementById('listaServicosOrcamento');
+        const listaProdutosOrcamento = document.getElementById('listaProdutosOrcamento');
+        const contadorServicos = document.getElementById('contadorServicos');
+        const contadorProdutos = document.getElementById('contadorProdutos');
+        const blocoServicos = document.getElementById('blocoServicos');
+        const blocoProdutos = document.getElementById('blocoProdutos');
+        const abasBotoes = document.querySelectorAll('.aba-btn');
+
         const listaCarrinho = document.getElementById('listaCarrinho');
         const estadoVazio = document.getElementById('estadoVazio');
         const totalOrcamentoEl = document.getElementById('totalOrcamento');
@@ -493,22 +542,92 @@
         const alertaOrcamento = document.getElementById('alertaOrcamento');
 
         function formatarMoeda(valor) {
-            return valor.toLocaleString('pt-BR', {
+            return Number(valor).toLocaleString('pt-BR', {
                 style: 'currency',
                 currency: 'BRL'
             });
         }
 
-        function adicionarServico(id, nome, preco) {
-            const existente = carrinho.find((item) => item.id === id);
+        function criarCardCatalogo(item) {
+            const article = document.createElement('article');
+            article.className = 'item-catalogo';
+
+            const info = document.createElement('div');
+            info.className = 'item-info';
+
+            const badge = document.createElement('span');
+            badge.className = `badge-tipo ${item.tipo === 'servico' ? 'badge-servico' : 'badge-produto'}`;
+            badge.textContent = item.tipo === 'servico' ? 'Serviço' : 'Produto';
+
+            const titulo = document.createElement('h3');
+            titulo.textContent = item.nome;
+
+            const resumo = document.createElement('p');
+            resumo.textContent = item.resumo;
+
+            const preco = document.createElement('span');
+            preco.className = 'preco-estimado';
+            preco.textContent = formatarMoeda(item.preco);
+
+            info.appendChild(badge);
+            info.appendChild(titulo);
+            info.appendChild(resumo);
+            info.appendChild(preco);
+
+            const botao = document.createElement('button');
+            botao.type = 'button';
+            botao.className = 'btn-adicionar';
+            botao.textContent = '+ Adicionar';
+            botao.addEventListener('click', () => adicionarItem(item));
+
+            article.appendChild(info);
+            article.appendChild(botao);
+
+            return article;
+        }
+
+        function renderizarCatalogoOrcamento() {
+            const servicos = (window.CATALOGO_REFRIBELO && CATALOGO_REFRIBELO.servicos) || [];
+            const produtos = (window.CATALOGO_REFRIBELO && CATALOGO_REFRIBELO.produtos) || [];
+
+            listaServicosOrcamento.innerHTML = '';
+            listaProdutosOrcamento.innerHTML = '';
+
+            servicos.forEach((srv) => {
+                listaServicosOrcamento.appendChild(criarCardCatalogo(srv));
+            });
+
+            produtos.forEach((prd) => {
+                listaProdutosOrcamento.appendChild(criarCardCatalogo(prd));
+            });
+
+            contadorServicos.textContent = `${servicos.length} ${servicos.length === 1 ? 'serviço' : 'serviços'}`;
+            contadorProdutos.textContent = `${produtos.length} ${produtos.length === 1 ? 'produto' : 'produtos'}`;
+        }
+
+        abasBotoes.forEach((botao) => {
+            botao.addEventListener('click', () => {
+                const abaSelecionada = botao.dataset.aba;
+
+                abasBotoes.forEach((btn) => btn.classList.remove('ativa'));
+                botao.classList.add('ativa');
+
+                blocoServicos.classList.toggle('oculto', abaSelecionada === 'produtos');
+                blocoProdutos.classList.toggle('oculto', abaSelecionada === 'servicos');
+            });
+        });
+
+        function adicionarItem(item) {
+            const existente = carrinho.find((entry) => entry.id === item.id);
 
             if (existente) {
                 existente.quantidade += 1;
             } else {
                 carrinho.push({
-                    id,
-                    nome,
-                    preco: Number(preco),
+                    id: item.id,
+                    tipo: item.tipo,
+                    nome: item.nome,
+                    preco: Number(item.preco),
                     quantidade: 1
                 });
             }
@@ -519,7 +638,7 @@
         }
 
         function alterarQuantidade(id, delta) {
-            const indice = carrinho.findIndex((item) => item.id === id);
+            const indice = carrinho.findIndex((entry) => entry.id === id);
             if (indice === -1) return;
 
             carrinho[indice].quantidade += delta;
@@ -531,8 +650,8 @@
             renderizarCarrinho();
         }
 
-        function removerServico(id) {
-            const indice = carrinho.findIndex((item) => item.id === id);
+        function removerItem(id) {
+            const indice = carrinho.findIndex((entry) => entry.id === id);
             if (indice !== -1) {
                 carrinho.splice(indice, 1);
                 renderizarCarrinho();
@@ -563,17 +682,26 @@
                 const topo = document.createElement('div');
                 topo.className = 'item-carrinho-topo';
 
+                const blocoTitulo = document.createElement('div');
+
                 const titulo = document.createElement('span');
                 titulo.className = 'item-carrinho-nome';
                 titulo.textContent = item.nome;
+
+                const tipoRotulo = document.createElement('span');
+                tipoRotulo.className = 'item-carrinho-tipo';
+                tipoRotulo.textContent = item.tipo === 'servico' ? 'Categoria: Serviço' : 'Categoria: Produto';
+
+                blocoTitulo.appendChild(titulo);
+                blocoTitulo.appendChild(tipoRotulo);
 
                 const btnRemover = document.createElement('button');
                 btnRemover.type = 'button';
                 btnRemover.className = 'btn-remover';
                 btnRemover.textContent = 'Remover';
-                btnRemover.addEventListener('click', () => removerServico(item.id));
+                btnRemover.addEventListener('click', () => removerItem(item.id));
 
-                topo.appendChild(titulo);
+                topo.appendChild(blocoTitulo);
                 topo.appendChild(btnRemover);
 
                 const base = document.createElement('div');
@@ -616,16 +744,9 @@
             totalOrcamentoEl.textContent = formatarMoeda(calcularTotal());
         }
 
-        botoesAdicionar.forEach((botao) => {
-            botao.addEventListener('click', () => {
-                const { id, nome, preco } = botao.dataset;
-                adicionarServico(id, nome, preco);
-            });
-        });
-
         btnEnviarWhatsapp.addEventListener('click', () => {
             if (carrinho.length === 0) {
-                alertaOrcamento.textContent = 'Adicione pelo menos um serviço ao carrinho antes de enviar o orçamento.';
+                alertaOrcamento.textContent = 'Adicione pelo menos um serviço ou produto ao carrinho antes de enviar.';
                 alertaOrcamento.className = 'alerta-orcamento erro';
                 return;
             }
@@ -643,18 +764,30 @@
             alertaOrcamento.className = 'alerta-orcamento';
             alertaOrcamento.textContent = '';
 
-            const linhasServicos = carrinho.map((item) => {
-                const subtotal = formatarMoeda(item.preco * item.quantidade);
-                return `• ${item.quantidade}x ${item.nome} — ${subtotal}`;
-            }).join('\n');
-
-            const totalFormatado = formatarMoeda(calcularTotal());
+            const servicosEscolhidos = carrinho.filter((i) => i.tipo === 'servico');
+            const produtosEscolhidos = carrinho.filter((i) => i.tipo === 'produto');
 
             let mensagem = `Olá, RefriBELO! Gostaria de solicitar um orçamento:\n\n` +
                 `*Cliente:* ${nome}\n` +
-                `*Localização:* ${bairro}\n\n` +
-                `*Serviços selecionados:*\n${linhasServicos}\n\n` +
-                `*Total estimado:* ${totalFormatado}`;
+                `*Localização:* ${bairro}\n`;
+
+            if (servicosEscolhidos.length > 0) {
+                const linhasServicos = servicosEscolhidos.map((item) => {
+                    const subtotal = formatarMoeda(item.preco * item.quantidade);
+                    return `• ${item.quantidade}x ${item.nome} — ${subtotal}`;
+                }).join('\n');
+                mensagem += `\n*Serviços selecionados:*\n${linhasServicos}\n`;
+            }
+
+            if (produtosEscolhidos.length > 0) {
+                const linhasProdutos = produtosEscolhidos.map((item) => {
+                    const subtotal = formatarMoeda(item.preco * item.quantidade);
+                    return `• ${item.quantidade}x ${item.nome} — ${subtotal}`;
+                }).join('\n');
+                mensagem += `\n*Produtos selecionados:*\n${linhasProdutos}\n`;
+            }
+
+            mensagem += `\n*Total estimado:* ${formatarMoeda(calcularTotal())}`;
 
             if (obs) {
                 mensagem += `\n*Observações:* ${obs}`;
@@ -663,6 +796,22 @@
             const urlWhatsapp = `https://wa.me/${WHATSAPP_ATENDENTE}?text=${encodeURIComponent(mensagem)}`;
             window.open(urlWhatsapp, '_blank', 'noopener,noreferrer');
         });
+
+        renderizarCatalogoOrcamento();
+
+        // Se vier de produtos.html?item=ID ou servicos.html?item=ID, já adiciona o item ao carrinho
+        const params = new URLSearchParams(window.location.search);
+        const itemPreSelecionado = params.get('item');
+        if (itemPreSelecionado && window.CATALOGO_REFRIBELO) {
+            const todosItens = [
+                ...(CATALOGO_REFRIBELO.servicos || []),
+                ...(CATALOGO_REFRIBELO.produtos || [])
+            ];
+            const encontrado = todosItens.find((item) => item.id === itemPreSelecionado);
+            if (encontrado) {
+                adicionarItem(encontrado);
+            }
+        }
     </script>
 </body>
 </html>
