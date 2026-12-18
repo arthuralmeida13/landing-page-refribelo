@@ -381,6 +381,8 @@
                 width: 100%;
             }
         }
+
+        
     </style>
 </head>
 <body>
@@ -414,6 +416,16 @@
                 <div class="orcamento-layout">
                     <!-- Coluna esquerda: categorias transportadas automaticamente -->
                     <div class="orcamento-catalogo">
+                    <div class="busca-container">
+                        <input
+                            type="search"
+                            id="buscaOrcamento"
+                            class="busca-input"
+                            placeholder="Buscar serviço ou produto para o orçamento..."
+                            aria-label="Buscar itens do orçamento"
+                        >
+                        <button type="button" id="limparBuscaOrcamento" class="busca-limpar" aria-label="Limpar busca">✕</button>
+                    </div>
                     <div class="abas-tipo" role="tablist" aria-label="Filtrar por categoria">
                         <button type="button" class="aba-btn ativa" data-aba="todos">Todos</button>
                         <button type="button" class="aba-btn" data-aba="servicos">Serviços</button>
@@ -436,8 +448,6 @@
                         <div id="listaProdutosOrcamento" class="catalogo-itens"></div>
                     </div>
                 </div>
-
-<!-- Mantenha aqui o seu <aside class="carrinho-box"> existente -->
 
                 <!-- Coluna direita: carrinho de orçamento -->
                 <aside class="carrinho-box" aria-label="Carrinho de serviços e produtos selecionados">
@@ -520,6 +530,9 @@
     <!-- Catálogo compartilhado com servicos.html e produtos.html -->
     <script src="js/catalogo.js"></script>
 
+    <!-- Script para a busca de itens do orçamento -->
+    <script src="js/busca.js"></script>
+
     <!-- Lógica das categorias, carrinho e envio para o WhatsApp -->
     <script>
 
@@ -534,6 +547,9 @@
         const blocoServicos = document.getElementById('blocoServicos');
         const blocoProdutos = document.getElementById('blocoProdutos');
         const abasBotoes = document.querySelectorAll('.aba-btn');
+        const inputBuscaOrc = document.getElementById('buscaOrcamento');
+        const btnLimparOrc = document.getElementById('limparBuscaOrcamento');
+        let abaSelecionada = 'todos';
 
         const listaCarrinho = document.getElementById('listaCarrinho');
         const estadoVazio = document.getElementById('estadoVazio');
@@ -586,36 +602,68 @@
             return article;
         }
 
+        function baterBuscaItem(item, termo) {
+    if (!window.BuscaCatalogo) return true;
+    const alvo = [
+        item.nome,
+        item.resumo,
+        item.categoriaLabel,
+        item.tipo,
+        ...(item.destaques || [])
+    ].join(' ');
+    return window.BuscaCatalogo.bateComBusca(alvo, termo);
+}
+
         function renderizarCatalogoOrcamento() {
-            const servicos = (window.CATALOGO_REFRIBELO && CATALOGO_REFRIBELO.servicos) || [];
-            const produtos = (window.CATALOGO_REFRIBELO && CATALOGO_REFRIBELO.produtos) || [];
+            const termo = inputBuscaOrc ? inputBuscaOrc.value : '';
+            const servicosBase = (window.CATALOGO_REFRIBELO && CATALOGO_REFRIBELO.servicos) || [];
+            const produtosBase = (window.CATALOGO_REFRIBELO && CATALOGO_REFRIBELO.produtos) || [];
+
+            const servicos = servicosBase.filter((srv) => baterBuscaItem(srv, termo));
+            const produtos = produtosBase.filter((prd) => baterBuscaItem(prd, termo));
 
             listaServicosOrcamento.innerHTML = '';
             listaProdutosOrcamento.innerHTML = '';
 
-            servicos.forEach((srv) => {
-                listaServicosOrcamento.appendChild(criarCardCatalogo(srv));
-            });
+            if (servicos.length === 0) {
+                listaServicosOrcamento.innerHTML = '<p class="aviso-ficticio">Nenhum serviço encontrado para essa busca.</p>';
+            } else {
+                servicos.forEach((srv) => {
+                    listaServicosOrcamento.appendChild(criarCardCatalogo(srv));
+                });
+            }
 
-            produtos.forEach((prd) => {
-                listaProdutosOrcamento.appendChild(criarCardCatalogo(prd));
-            });
+            if (produtos.length === 0) {
+                listaProdutosOrcamento.innerHTML = '<p class="aviso-ficticio">Nenhum produto encontrado para essa busca.</p>';
+            } else {
+                produtos.forEach((prd) => {
+                    listaProdutosOrcamento.appendChild(criarCardCatalogo(prd));
+                });
+            }
 
             contadorServicos.textContent = `${servicos.length} ${servicos.length === 1 ? 'serviço' : 'serviços'}`;
             contadorProdutos.textContent = `${produtos.length} ${produtos.length === 1 ? 'produto' : 'produtos'}`;
+
+            blocoServicos.classList.toggle('oculto', abaSelecionada === 'produtos');
+            blocoProdutos.classList.toggle('oculto', abaSelecionada === 'servicos');
         }
 
         abasBotoes.forEach((botao) => {
             botao.addEventListener('click', () => {
-                const abaSelecionada = botao.dataset.aba;
+                abaSelecionada = botao.dataset.aba;
 
                 abasBotoes.forEach((btn) => btn.classList.remove('ativa'));
                 botao.classList.add('ativa');
 
-                blocoServicos.classList.toggle('oculto', abaSelecionada === 'produtos');
-                blocoProdutos.classList.toggle('oculto', abaSelecionada === 'servicos');
+                renderizarCatalogoOrcamento();
             });
         });
+
+        if (window.BuscaCatalogo) {
+            window.BuscaCatalogo.vincularLimpar(inputBuscaOrc, btnLimparOrc, renderizarCatalogoOrcamento);
+        } else if (inputBuscaOrc) {
+            inputBuscaOrc.addEventListener('input', renderizarCatalogoOrcamento);
+        }
 
         function adicionarItem(item) {
             const existente = carrinho.find((entry) => entry.id === item.id);

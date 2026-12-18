@@ -181,6 +181,16 @@
 
         <!-- 3. CATÁLOGO DE PRODUTOS COM FILTRO -->
         <section aria-label="Catálogo de produtos físicos">
+            <div class="busca-container">
+                <input
+                    type="search"
+                    id="buscaProdutos"
+                    class="busca-input"
+                    placeholder="Buscar produto por nome, modelo, gás ou capacidade..."
+                    aria-label="Buscar produtos"
+                >
+                <button type="button" id="limparBuscaProdutos" class="busca-limpar" aria-label="Limpar busca">✕</button>
+            </div>
             <div class="filtros-container" role="group" aria-label="Filtrar produtos por categoria">
                 <button class="filtro-btn ativo" data-filtro="todos">Todos os Produtos</button>
                 <button class="filtro-btn" data-filtro="climatizadores">Ar-Condicionado</button>
@@ -231,53 +241,89 @@
     <!-- Script para o catálogo de produtos -->
     <script src="js/catalogo.js"></script>
 
+    <!-- Script para a busca de produtos -->
+    <script src="js/busca.js"></script>
+
     <!-- Filtro local de categorias da página de produtos -->
     <script>
-        const listaProdutos = document.getElementById('listaProdutos');
-        const produtos = (window.CATALOGO_REFRIBELO && CATALOGO_REFRIBELO.produtos) || [];
+       
+            const listaProdutos = document.getElementById('listaProdutos');
+            const produtos = (window.CATALOGO_REFRIBELO && CATALOGO_REFRIBELO.produtos) || [];
+            const inputBuscaProd = document.getElementById('buscaProdutos');
+            const btnLimparProd = document.getElementById('limparBuscaProdutos');
+            let categoriaSelecionada = 'todos';
 
-        produtos.forEach((prod) => {
+            listaProdutos.innerHTML = produtos.map((prod) => {
             const specsHtml = (prod.destaques || []).map((item) => `<li>• ${item}</li>`).join('');
             const precoFormatado = Number(prod.preco || 0).toLocaleString('pt-BR', {
                 style: 'currency',
                 currency: 'BRL'
-            });
+                });
+            const textoBusca = window.BuscaCatalogo.normalizar([
+                prod.nome,
+                prod.resumo,
+                prod.categoriaLabel,
+                ...(prod.destaques || [])
+                ].join(' '));
 
-            listaProdutos.innerHTML += `
-                <article class="produto-card" data-categoria="${prod.categoria || 'todos'}">
-                    <div>
-                        <img src="${prod.imagem || ''}" alt="${prod.alt || prod.nome}">
-                        <div class="produto-corpo">
-                            <span class="badge-categoria">${prod.categoriaLabel || 'Produto'}</span>
-                            <h2>${prod.nome}</h2>
-                            <p>${prod.resumo || ''}</p>
-                            <ul class="especificacoes-lista">${specsHtml}</ul>
-                            <span class="preco-produto">${precoFormatado}</span>
+            return `
+                    <article class="produto-card" data-categoria="${prod.categoria || 'todos'}" data-busca="${textoBusca}">
+                        <div>
+                            <img src="${prod.imagem || ''}" alt="${prod.alt || prod.nome}">
+                            <div class="produto-corpo">
+                                <span class="badge-categoria">${prod.categoriaLabel || 'Produto'}</span>
+                                <h2>${prod.nome}</h2>
+                                <p>${prod.resumo || ''}</p>
+                                <ul class="especificacoes-lista">${specsHtml}</ul>
+                                <span class="preco-produto">${precoFormatado}</span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="produto-rodape">
-                        <a href="orcamento.html?item=${prod.id}" class="btn-primario">${prod.ctaTexto || 'Consultar Disponibilidade'}</a>
-                    </div>
-                </article>
-            `;
-        });
+                        <div class="produto-rodape">
+                            <a href="orcamento.html?item=${prod.id}" class="btn-primario">${prod.ctaTexto || 'Consultar Disponibilidade'}</a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
 
-        // Busca os cards DEPOIS de criá-los para o filtro funcionar
-        const botoesFiltro = document.querySelectorAll('.filtro-btn');
-        const cardsProduto = document.querySelectorAll('.produto-card');
+            function aplicarFiltrosProdutos() {
+            const termo = inputBuscaProd ? inputBuscaProd.value : '';
+            const cards = document.querySelectorAll('.produto-card');
+            let visiveis = 0;
 
-        botoesFiltro.forEach((botao) => {
-            botao.addEventListener('click', () => {
-                const categoriaSelecionada = botao.dataset.filtro;
+            cards.forEach((card) => {
+            const bateCategoria =
+                categoriaSelecionada === 'todos' || card.dataset.categoria === categoriaSelecionada;
+            const bateTexto = window.BuscaCatalogo.bateComBusca(card.dataset.busca, termo);
+            const exibir = bateCategoria && bateTexto;
 
-                botoesFiltro.forEach((btn) => btn.classList.remove('ativo'));
-                botao.classList.add('ativo');
+            card.classList.toggle('oculto', !exibir);
+                if (exibir) visiveis++;
+                });
 
-                cardsProduto.forEach((card) => {
-                    const categoriaCard = card.dataset.categoria;
-                    const deveExibir = categoriaSelecionada === 'todos' || categoriaCard === categoriaSelecionada;
-                    card.classList.toggle('oculto', !deveExibir);
+                let vazio = document.getElementById('semResultadoProdutos');
+                if (!vazio) {
+                    vazio = document.createElement('p');
+                    vazio.id = 'semResultadoProdutos';
+                    vazio.style.textAlign = 'center';
+                    vazio.style.gridColumn = '1 / -1';
+                    vazio.textContent = 'Nenhum produto encontrado para esse filtro.';
+                    listaProdutos.appendChild(vazio);
+                }
+                vazio.style.display = visiveis === 0 ? 'block' : 'none';
+            }
+
+            document.querySelectorAll('.filtro-btn').forEach((botao) => {
+                botao.addEventListener('click', () => {
+                    categoriaSelecionada = botao.dataset.filtro;
+                    document.querySelectorAll('.filtro-btn').forEach((b) => b.classList.remove('ativo'));
+                    botao.classList.add('ativo');
+                    aplicarFiltrosProdutos();
                 });
             });
-        });
+
+            window.BuscaCatalogo.vincularLimpar(inputBuscaProd, btnLimparProd, aplicarFiltrosProdutos);
+            aplicarFiltrosProdutos();
+
     </script>
+</body>
+</html>

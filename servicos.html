@@ -169,6 +169,14 @@
 
         <!-- 3. CATÁLOGO DETALHADO COM FILTRO -->
         <section aria-label="Lista detalhada de serviços">
+            <div class="busca-container">
+                <input 
+                type="search" 
+                id="buscaServicos" 
+                class="busca-input" 
+                placeholder="Buscar serviço por nome, tipo ou etapa...">
+                <button type="button" id="limparBuscaServicos" class="busca-limpar" aria-label="Limpar busca">✕</button>
+            </div>
             <div class="filtros-container" role="group" aria-label="Filtrar serviços por categoria">
                 <button class="filtro-btn ativo" data-filtro="todos">Todos os Serviços</button>
                 <button class="filtro-btn" data-filtro="residencial">Residencial</button>
@@ -217,50 +225,84 @@
     <!-- Script para o catálogo de serviços -->
     <script src="js/catalogo.js"></script>
 
+    <!-- Script para a busca de serviços -->
+    <script src="js/busca.js"></script>
+
     <!-- Filtro local de categorias da página de serviços -->
     <script>
-        const listaServicos = document.getElementById('listaServicos');
-const servicos = (window.CATALOGO_REFRIBELO && CATALOGO_REFRIBELO.servicos) || [];
+    const listaServicos = document.getElementById('listaServicos');
+    const servicos = (window.CATALOGO_REFRIBELO && CATALOGO_REFRIBELO.servicos) || [];
+    const inputBuscaServ = document.getElementById('buscaServicos');
+    const btnLimparServ = document.getElementById('limparBuscaServicos');
+    let categoriaServico = 'todos';
 
-servicos.forEach((serv) => {
-    const specsHtml = (serv.destaques || []).map((item) => `<li>• ${item}</li>`).join('');
-    const precoFormatado = Number(serv.preco || 0).toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
+    listaServicos.innerHTML = servicos.map((serv) => {
+        const specsHtml = (serv.destaques || []).map((item) => `<li>• ${item}</li>`).join('');
+        const precoFormatado = Number(serv.preco || 0).toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        });
+        const textoBusca = window.BuscaCatalogo.normalizar([
+            serv.nome,
+            serv.resumo,
+            serv.categoriaLabel,
+            ...(serv.destaques || [])
+        ].join(' '));
+
+        return `
+            <article class="detalhe-card" data-categoria="${serv.categoria || 'todos'}" data-busca="${textoBusca}">
+                <div class="detalhe-corpo">
+                    <span class="badge-categoria">${serv.categoriaLabel || 'Serviço'}</span>
+                    <h2>${serv.nome}</h2>
+                    <p>${serv.resumo || ''}</p>
+                    <ul class="lista-incluso">${specsHtml}</ul>
+                    <strong>${precoFormatado}</strong>
+                </div>
+                <div class="detalhe-rodape">
+                    <a href="orcamento.html?item=${serv.id}" class="btn-primario">${serv.ctaTexto || 'Solicitar Orçamento'}</a>
+                </div>
+            </article>
+        `;
+    }).join('');
+
+    function aplicarFiltrosServicos() {
+        const termo = inputBuscaServ ? inputBuscaServ.value : '';
+        const cards = document.querySelectorAll('.detalhe-card');
+        let visiveis = 0;
+
+        cards.forEach((card) => {
+            const bateCategoria =
+                categoriaServico === 'todos' || card.dataset.categoria === categoriaServico;
+            const bateTexto = window.BuscaCatalogo.bateComBusca(card.dataset.busca, termo);
+            const exibir = bateCategoria && bateTexto;
+
+            card.classList.toggle('oculto', !exibir);
+            if (exibir) visiveis++;
+        });
+
+        let vazio = document.getElementById('semResultadoServicos');
+        if (!vazio) {
+            vazio = document.createElement('p');
+            vazio.id = 'semResultadoServicos';
+            vazio.style.textAlign = 'center';
+            vazio.style.gridColumn = '1 / -1';
+            vazio.textContent = 'Nenhum serviço encontrado para esse filtro.';
+            listaServicos.appendChild(vazio);
+        }
+        vazio.style.display = visiveis === 0 ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('.filtro-btn').forEach((botao) => {
+        botao.addEventListener('click', () => {
+            categoriaServico = botao.dataset.filtro;
+            document.querySelectorAll('.filtro-btn').forEach((b) => b.classList.remove('ativo'));
+            botao.classList.add('ativo');
+            aplicarFiltrosServicos();
+        });
     });
 
-    listaServicos.innerHTML += `
-        <article class="detalhe-card" data-categoria="${serv.categoria || 'todos'}">
-            <div class="detalhe-corpo">
-                <span class="badge-categoria">${serv.categoriaLabel || 'Serviço'}</span>
-                <h2>${serv.nome}</h2>
-                <p>${serv.resumo || ''}</p>
-                <ul class="lista-incluso">${specsHtml}</ul>
-                <strong>${precoFormatado}</strong>
-            </div>
-            <div class="detalhe-rodape">
-                <a href="orcamento.html?item=${serv.id}" class="btn-primario">${serv.ctaTexto || 'Solicitar Orçamento'}</a>
-            </div>
-        </article>
-    `;
-});
-
-        // Busca os cards DEPOIS de criá-los para o filtro funcionar
-        const botoesFiltro = document.querySelectorAll('.filtro-btn');
-        const cardsServico = document.querySelectorAll('.detalhe-card');
-
-        botoesFiltro.forEach((botao) => {
-            botao.addEventListener('click', () => {
-                const categoriaSelecionada = botao.dataset.filtro;
-
-                botoesFiltro.forEach((btn) => btn.classList.remove('ativo'));
-                botao.classList.add('ativo');
-
-                cardsServico.forEach((card) => {
-                    const categoriaCard = card.dataset.categoria;
-                    const deveExibir = categoriaSelecionada === 'todos' || categoriaCard === categoriaSelecionada;
-                    card.classList.toggle('oculto', !deveExibir);
-                });
-            });
-        });
+    window.BuscaCatalogo.vincularLimpar(inputBuscaServ, btnLimparServ, aplicarFiltrosServicos);
+    aplicarFiltrosServicos();
     </script>
+</body>
+</html>
