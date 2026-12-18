@@ -83,7 +83,7 @@ header {
     list-style: none;
     display: flex;
     align-items: center;
-    margin-right: 16rem;
+    margin-right: 2rem;
     gap: 2rem;
 }
 
@@ -409,7 +409,7 @@ section {
 
 /* --- RODAPÉ --- */
 footer {
-    background-color: var(--cor-primaria-escura);
+    background-color:var(--cor-secundaria);
     color: var(--cor-branco);
     padding: 3rem 2rem 1.5rem 2rem;
     border-top: 1px solid rgba(255, 193, 7, 0.35);
