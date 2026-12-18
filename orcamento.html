@@ -310,6 +310,7 @@
         }
 
         .campo-simples input,
+        .campo-simples select,
         .campo-simples textarea {
             width: 100%;
             padding: 0.65rem 0.8rem;
@@ -321,10 +322,19 @@
             background-color: var(--cor-fundo);
         }
 
+        .campo-simples select {
+            cursor: pointer;
+        }
+
+        .campo-simples select.erro {
+            border-color: #dc2626;
+        }
+
         .campo-simples textarea {
             min-height: 70px;
             resize: vertical;
         }
+        
 
         .btn-whatsapp {
             width: 100%;
@@ -480,6 +490,19 @@
                         </div>
 
                         <div class="campo-simples">
+                            <label for="andarAparelho">
+                                Andar do ar-condicionado <span id="indicadorAndar">(opcional)</span>
+                            </label>
+                            <select id="andarAparelho">
+                                <option value="">Selecione...</option>
+                                <option value="Térreo">Térreo</option>
+                                <option value="1º andar">1º andar</option>
+                                <option value="2º andar">2º andar</option>
+                                <option value="3º andar">3º andar</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-simples">
                             <label for="observacoesOrcamento">Observações (opcional)</label>
                             <textarea id="observacoesOrcamento" placeholder="Ex.: tipo do aparelho, melhor horário à tarde..."></textarea>
                         </div>
@@ -564,6 +587,20 @@
         const totalOrcamentoEl = document.getElementById('totalOrcamento');
         const btnEnviarWhatsapp = document.getElementById('btnEnviarWhatsapp');
         const alertaOrcamento = document.getElementById('alertaOrcamento');
+        const selectAndar = document.getElementById('andarAparelho');
+        const indicadorAndar = document.getElementById('indicadorAndar');
+
+        function temServicoNoCarrinho() {
+            return carrinho.some((item) => item.tipo === 'servico');
+        }
+
+        function atualizarCampoAndar() {
+            const obrigatorio = temServicoNoCarrinho();
+            indicadorAndar.textContent = obrigatorio ? '(obrigatório)' : '(opcional)';
+            if (!obrigatorio) {
+                selectAndar.classList.remove('erro');
+            }
+        }
 
         function formatarMoeda(valor) {
             return Number(valor).toLocaleString('pt-BR', {
@@ -720,7 +757,7 @@
 
         function renderizarCarrinho() {
             listaCarrinho.innerHTML = '';
-
+            atualizarCampoAndar();
             if (carrinho.length === 0) {
                 estadoVazio.style.display = 'block';
                 totalOrcamentoEl.textContent = formatarMoeda(0);
@@ -809,6 +846,7 @@
 
             const nome = document.getElementById('nomeSolicitante').value.trim();
             const bairro = document.getElementById('bairroSolicitante').value.trim();
+            const andar = selectAndar.value; // NOVO: pega o andar escolhido
             const obs = document.getElementById('observacoesOrcamento').value.trim();
 
             if (!nome || !bairro) {
@@ -816,6 +854,15 @@
                 alertaOrcamento.className = 'alerta-orcamento erro';
                 return;
             }
+
+            if (temServicoNoCarrinho() && !andar) {
+                alertaOrcamento.textContent = 'Selecione o andar do ar-condicionado para solicitar um serviço.';
+                alertaOrcamento.className = 'alerta-orcamento erro';
+                selectAndar.classList.add('erro');
+                selectAndar.focus();
+                return;
+            }
+            selectAndar.classList.remove('erro'); // NOVO
 
             alertaOrcamento.className = 'alerta-orcamento';
             alertaOrcamento.textContent = '';
@@ -826,6 +873,10 @@
             let mensagem = `Olá, RefriBELO! Gostaria de solicitar um orçamento:\n\n` +
                 `*Cliente:* ${nome}\n` +
                 `*Localização:* ${bairro}\n`;
+
+            if (andar) {
+                mensagem += `*Andar do ar-condicionado:* ${andar}\n`;
+            }
 
             if (servicosEscolhidos.length > 0) {
                 const linhasServicos = servicosEscolhidos.map((item) => {
@@ -852,7 +903,6 @@
             const urlWhatsapp = `https://wa.me/${WHATSAPP_ATENDENTE}?text=${encodeURIComponent(mensagem)}`;
             window.open(urlWhatsapp, '_blank', 'noopener,noreferrer');
         });
-
         renderizarCatalogoOrcamento();
 
         // Se vier de produtos.html?item=ID ou servicos.html?item=ID, já adiciona o item ao carrinho

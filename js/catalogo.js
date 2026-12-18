@@ -4,35 +4,35 @@
 window.CATALOGO_REFRIBELO = {
     servicos: [
         {
-            id: 'srv-instalacao-split-12k',
+            id: 'srv-instalacao-split-9k',
             tipo: 'servico',
             categoria: 'residencial',
             categoriaLabel: 'Residencial',
-            nome: 'Instalação de Ar-Condicionado Split (até 12.000 BTUs)',
+            nome: 'Instalação de Ar-Condicionado Split (9.000 BTUs)',
             resumo: 'Montagem completa de equipamentos Hi-Wall, Cassete ou Piso-Teto seguindo especificações do fabricante para preservar a garantia.',
             destaques: [
                 'Dimensionamento e posicionamento ideal do fluxo de ar',
                 'Vácuo no sistema e teste de estanqueidade',
                 'Teste de funcionamento e orientações de uso'
             ],
-            preco: 380,
+            preco: 350,
             imagem: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80',
             alt: 'Técnico instalando aparelho Split',
             ctaTexto: 'Pedir Orçamento de Instalação'
         },
         {
-            id: 'srv-instalacao-split-30k',
+            id: 'srv-instalacao-split-12k',
             tipo: 'servico',
             categoria: 'residencial',
             categoriaLabel: 'Residencial',
-            nome: 'Instalação Split Hi-Wall (18.000 a 30.000 BTUs)',
-            resumo: 'Instalação de aparelhos de maior capacidade para salas amplas, áreas gourmet ou ambientes comerciais leves.',
+            nome: 'Instalação Split Hi-Wall (12.000 BTUs)',
+            resumo: 'Instalação de aparelhos de maior capacidade para salas médias ou área comercial simples.',
             destaques: [
                 'Verificação de alimentação elétrica e disjuntor',
                 'Vácuo no sistema e teste de estanqueidade',
                 'Comissionamento e teste completo de refrigeração'
             ],
-            preco: 520,
+            preco: 350,
             imagem: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80',
             alt: 'Instalação de Split de maior capacidade',
             ctaTexto: 'Pedir Orçamento de Instalação'
@@ -103,7 +103,7 @@ window.CATALOGO_REFRIBELO = {
                 'Garantia do fabricante'
             ],
             preco: 1600,
-            imagem: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80',
+            imagem: 'img/split-inverter.jpg',
             alt: 'Aparelho de ar-condicionado Split Hi-Wall',
             ctaTexto: 'Consultar Disponibilidade'
         },
@@ -120,7 +120,7 @@ window.CATALOGO_REFRIBELO = {
                 'Garantia do fabricante'
             ],
             preco: 2150,
-            imagem: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80',
+            imagem: 'img/split-inverter.jpg',
             alt: 'Aparelho de ar-condicionado Split Hi-Wall',
             ctaTexto: 'Consultar Disponibilidade'
         },
@@ -137,25 +137,8 @@ window.CATALOGO_REFRIBELO = {
                 'Pronto para instalação residencial ou comercial'
             ],
             preco: 3490,
-            imagem: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80',
+            imagem: 'img/split-inverter.jpg',
             alt: 'Aparelho Split de maior capacidade',
-            ctaTexto: 'Consultar Disponibilidade'
-        },
-        {
-            id: 'prd-gas-r410a',
-            tipo: 'produto',
-            categoria: 'insumos',
-            categoriaLabel: 'Gás, Tubos e Insumos',
-            nome: 'Fluido Refrigerante R-410A (Cilindro 900g)',
-            resumo: 'Gás refrigerante de alta pureza voltado para sistemas Split e Inverter compatíveis, ideal para reposições e cargas técnicas.',
-            destaques: [
-                'Tipo: R-410A',
-                'Peso líquido: 900g',
-                'Uso técnico especializado'
-            ],
-            preco: 145,
-            imagem: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=600&q=80',
-            alt: 'Cilindro de fluido refrigerante e insumos técnicos',
             ctaTexto: 'Consultar Disponibilidade'
         },
         {
@@ -171,7 +154,7 @@ window.CATALOGO_REFRIBELO = {
                 'Resistente às variações externas'
             ],
             preco: 260,
-            imagem: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80',
+            imagem: 'img/kit-cobre-esponjoso.jpg',
             alt: 'Kit de tubulação de cobre e isolamento térmico',
             ctaTexto: 'Consultar Disponibilidade'
         },
@@ -188,7 +171,7 @@ window.CATALOGO_REFRIBELO = {
                 'Compatível com linhas Split padrão'
             ],
             preco: 75,
-            imagem: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80',
+            imagem: 'img/suporte-condensadora.jpg',
             alt: 'Suporte metálico para unidade condensadora externa',
             ctaTexto: 'Consultar Disponibilidade'
         },
@@ -205,7 +188,7 @@ window.CATALOGO_REFRIBELO = {
                 'Uso comercial contínuo'
             ],
             preco: 3890,
-            imagem: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80',
+            imagem: 'img/expositor-comercial.jpg',
             alt: 'Cervejeira e expositor refrigerado comercial',
             ctaTexto: 'Consultar Disponibilidade'
         }
