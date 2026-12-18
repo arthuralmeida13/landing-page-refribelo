@@ -33,14 +33,17 @@
         }
 
         .navbar {
-            max-width: 1200px;
+            max-width: none;
             margin: 0 auto;
-            padding: 0.6rem 2rem;
+            padding: 0.85rem 2rem 0.85rem 0;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            justify-content: flex-start
+            align-items center;
         }
-
+        .navbar nav,
+          .nav-links {
+           margin: 0 auto; 
+}
         .logo {
             font-size: 1.6rem;
             font-weight: 700;
@@ -74,17 +77,19 @@
             color: var(--cor-primaria);
         }
 
-        .btn-orcamento-nav {
-            background-color: var(--cor-primaria);
-            color: var(--cor-branco) !important;
-            padding: 0.6rem 1.2rem;
-            border-radius: 8px;
-            font-weight: 600 !important;
-            transition: background-color 0.3s ease !important;
+        .btn-orcamento-nav,
+            .btn-primario {
+    color: var(--cor-primaria-escura);
+    font-weight: 700;
+    border: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+
         }
 
-        .btn-orcamento-nav:hover {
-            background-color: var(--cor-primaria-escura);
+        .btn-orcamento-nav:hover ,
+            b.btn-primario:hover {
+    background-color: var(--cor-destaque-hover);
+    transform: translateY(-2px);
         }
 
         .menu-mobile-btn {
@@ -172,9 +177,20 @@
 
         .section-header h2 {
             font-size: 2rem;
-            color: var(--cor-secundaria);
+            font-weight: 700;
+            color: var(--cor-primaria);
             margin-bottom: 0.8rem;
         }
+
+        .section-header h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--cor-destaque);
+    border-radius: 2px;
+    margin: 10px auto 0 auto;
+}
 
         .section-header p {
             color: var(--cor-texto-suave);
